@@ -31,7 +31,7 @@
   /** A file in the app's folder as a Blob. Read through a stream URL, not as base64:
    * ROMs are big (some Neo Geo ones near 100 MB). */
   const read = async (path, type) => {
-    const response = await fetch(await window.cassiel.appFiles.streamUrl(path));
+    const response = await fetch(await window.kino.appFiles.streamUrl(path));
     if (!response.ok) throw new Error(`${path.split('/').pop()}: ${response.status}`);
     const blob = await response.blob();
     return type ? new Blob([blob], { type }) : blob;
@@ -43,7 +43,7 @@
 
   const listed = async (dir) => {
     try {
-      return (await window.cassiel.appFiles.list(dir)).items;
+      return (await window.kino.appFiles.list(dir)).items;
     } catch {
       return [];
     }
@@ -224,7 +224,7 @@
     try {
       const blob = await emu.screenshot();
       const path = `snaps/${g.set}.png`;
-      await window.cassiel.appFiles.writeBytes(path, await toBase64(blob));
+      await window.kino.appFiles.writeBytes(path, await toBase64(blob));
       thumbs.set(path, Promise.resolve(URL.createObjectURL(blob)));
       g.snap = path;
       render();
@@ -237,8 +237,8 @@
     if (!emu || !playing) return;
     try {
       const { state } = await emu.saveState();
-      await window.cassiel.appFiles.writeBytes(`saves/${playing.set}.state`, await toBase64(state));
-      window.cassiel.notify('Neo Arcade', `Partida guardada: ${playing.title}`);
+      await window.kino.appFiles.writeBytes(`saves/${playing.set}.state`, await toBase64(state));
+      window.kino.notify('Neo Arcade', `Partida guardada: ${playing.title}`);
     } catch (e) {
       problem(`No se guardó la partida: ${e.message}`);
     }
@@ -282,17 +282,17 @@
   });
 
   const about = () =>
-    window.cassiel.dialog.alert(
+    window.kino.dialog.alert(
       'Neo Arcade',
       'Juegos de Neo Geo y maquinitas con tus propias ROMs.\n\nEmulación: FinalBurn Neo (libretro), licencia no comercial; corre con Nostalgist (MIT). Las ROMs y el BIOS no se incluyen: son de sus dueños.',
     );
   const sets = () =>
-    window.cassiel.dialog.alert(
+    window.kino.dialog.alert(
       'ROMs compatibles',
       'Sets de FinalBurn Neo (versión de noviembre de 2025): cada juego un zip con su nombre de set (mslug.zip, kof98.zip). Lo más sencillo es un set "non-merged": cada zip trae todo lo suyo. En un set "split", un clon necesita el zip de su juego padre en la misma carpeta.\n\nNeo Geo: neogeo.zip del mismo set, junto a los juegos. Sets recientes de MAME suelen servir para Neo Geo; si uno no arranca, es que su zip no es el que FinalBurn Neo espera.',
     );
   const controls = () =>
-    window.cassiel.dialog.alert(
+    window.kino.dialog.alert(
       'Controles',
       'Mover: flechas\nBotones A B C D: Z X A S\nStart: Enter\nMoneda: Shift derecho\n\nUn control (gamepad) conectado funciona solo.',
     );
@@ -305,7 +305,7 @@
       items: [
         { label: 'Volver a leer las ROMs', shortcut: 'F5', action: scan },
         'separator',
-        { label: 'Salir', action: () => window.cassiel.close() },
+        { label: 'Salir', action: () => window.kino.close() },
       ],
     },
     {
@@ -388,7 +388,7 @@
 
   // ------------------------------------------------------------ Cass
 
-  window.cassiel.actions.register('play', {
+  window.kino.actions.register('play', {
     description: 'Pone a jugar un juego de la biblioteca. Dile cuál.',
     params: { game: 'el nombre del juego, por ejemplo "Metal Slug" o "kof98"' },
     run: async ({ game }) => {
@@ -399,8 +399,8 @@
       return `jugando ${games[i].title}`;
     },
   });
-  window.cassiel.actions.register('stop', { description: 'Detiene el juego.', params: {}, run: () => (stop(), 'detenido') });
-  window.cassiel.actions.register('list', {
+  window.kino.actions.register('stop', { description: 'Detiene el juego.', params: {}, run: () => (stop(), 'detenido') });
+  window.kino.actions.register('list', {
     description: 'Qué juegos hay en la biblioteca.',
     params: {},
     run: () => (games.length ? games.map((g) => g.title).join(', ') : 'la biblioteca está vacía'),
@@ -411,8 +411,8 @@
   menus();
   render();
   show();
-  window.cassiel.ready.then(async () => {
-    where = await window.cassiel.appFiles.folder().catch(() => '');
+  window.kino.ready.then(async () => {
+    where = await window.kino.appFiles.folder().catch(() => '');
     await scan();
   });
 })();
