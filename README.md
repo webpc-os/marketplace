@@ -1,6 +1,6 @@
 # Neo Arcade
 
-Neo Geo and arcade games from your own ROMs, in Kino. FinalBurn Neo plays them,
+Neo Geo and arcade games from your own ROMs, in Ludei. FinalBurn Neo plays them,
 through [Nostalgist](https://nostalgist.js.org) (RetroArch in the browser); the core
 ships in `core/`, so it works offline.
 

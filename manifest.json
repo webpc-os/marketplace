@@ -1,9 +1,9 @@
 {
-  "id": "run.kino.neo-arcade",
+  "id": "run.ludei.neo-arcade",
   "name": "Neo Arcade",
   "version": "0.3.0",
   "description": "Neo Geo and arcade games from your own ROMs (in App Files/Neo Arcade/roms), played by FinalBurn Neo through Nostalgist, offline.",
-  "author": "Kino",
+  "author": "Ludei",
   "category": "games",
   "icon": "icon.svg",
   "sdk": "1.0",
