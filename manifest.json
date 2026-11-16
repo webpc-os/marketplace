@@ -2,7 +2,7 @@
   "id": "org.coyota.neo-arcade",
   "name": "Neo Arcade",
   "version": "0.3.0",
-  "description": "Neo Geo and arcade games from your own ROMs (in App Files/Neo Arcade/roms), played by FinalBurn Neo through Nostalgist, offline.",
+  "description": "Play Neo Geo and classic arcade games from your own ROMs with keyboard or controller, fully offline. Put your ROMs in its folder and they appear ready to play.",
   "author": "Coyota",
   "category": "games",
   "icon": "icon.svg",
