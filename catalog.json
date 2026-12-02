@@ -198,15 +198,15 @@
     {
       "id": "org.webamp.player",
       "name": "Webamp",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "The classic Winamp 2 player, rebuilt for the web: play your music and internet streams, build playlists, tune the equalizer, change skins and watch Milkdrop visualizations.",
       "author": "Webamp",
       "category": "multimedia",
       "sdk": "1.37",
       "icon": "apps/org.webamp.player/icon.png",
-      "package": "apps/org.webamp.player/org.webamp.player-1.1.0.app",
-      "bytes": 658098,
-      "sha256": "ab78ff0f2f11bce3f5056129efcb40a708c114ca684b82cf1f2d7d73934bd95c"
+      "package": "apps/org.webamp.player/org.webamp.player-1.1.1.app",
+      "bytes": 658235,
+      "sha256": "7bd7b0cf04e5c5798766ec9c9756992c455659de4ca147c0b7e0e50633f61913"
     },
     {
       "id": "app.webpc.words",
