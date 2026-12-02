@@ -44,15 +44,15 @@
     {
       "id": "app.webpc.checkers",
       "name": "Checkers",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "Classic checkers against the computer: move, jump and crown your pieces, offer a draw or resign, and start a new game anytime.",
       "author": "WebPC",
       "category": "games",
       "sdk": "1.0",
       "icon": "apps/app.webpc.checkers/icon.svg",
-      "package": "apps/app.webpc.checkers/app.webpc.checkers-1.0.1.app",
-      "bytes": 12373,
-      "sha256": "8de7b076fac1d51b87040d9ea98adf056af3b99710eba7a915bf5d11f9e13e43"
+      "package": "apps/app.webpc.checkers/app.webpc.checkers-1.0.2.app",
+      "bytes": 12376,
+      "sha256": "675deddf09cd6528b0a5350aa54399545ebb7dafffe542f686f3c30aba8b58d7"
     },
     {
       "id": "net.lax1dude.eaglercraft",
