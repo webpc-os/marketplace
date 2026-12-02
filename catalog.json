@@ -83,15 +83,15 @@
     {
       "id": "app.webpc.msgr",
       "name": "Live Chat Messenger",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "description": "Chat with your friends on WhatsApp from a classic messenger: a contact list, conversations, emoticons, display pictures and notifications. Messages travel directly between this computer and WhatsApp. Unofficial client: WhatsApp may restrict accounts linked to unofficial apps. Not affiliated with WhatsApp or Meta.",
       "author": "WebPC",
       "category": "internet",
       "sdk": "1.21",
       "icon": "apps/app.webpc.msgr/icon.png",
-      "package": "apps/app.webpc.msgr/app.webpc.msgr-1.0.5.app",
-      "bytes": 2213887,
-      "sha256": "50c50b14f356713386f47cfb2b5c0ce3f33f2e12a6024187b60e3a6edc59c55e"
+      "package": "apps/app.webpc.msgr/app.webpc.msgr-1.0.6.app",
+      "bytes": 2213921,
+      "sha256": "ddc27516f19b775cb3af4594aea49bcf08e070a4619aac7497d16decbb137eae"
     },
     {
       "id": "app.webpc.mugen",
