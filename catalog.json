@@ -173,15 +173,15 @@
     {
       "id": "app.webpc.code",
       "name": "Virtual Space Code",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "description": "A full code editor for your projects: edit files and folders, search across them, run commands in the terminal and add extensions. Based on Code - OSS.",
       "author": "WebPC",
       "category": "development",
       "sdk": "1.3",
       "icon": "apps/app.webpc.code/icon.png",
-      "package": "apps/app.webpc.code/app.webpc.code-1.1.2.app",
-      "bytes": 24807764,
-      "sha256": "d6f27cacf88979e32358ad721e09aeef59ea2e7b2f87adc1fb06fe266346d195"
+      "package": "apps/app.webpc.code/app.webpc.code-1.1.3.app",
+      "bytes": 24803478,
+      "sha256": "c874c29f56c6c69f7a0cd24fa1917c9bb9f347e0a6749bc8b5e78f950ee0c2a4"
     },
     {
       "id": "app.webpc.webengine",
