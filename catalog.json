@@ -70,15 +70,15 @@
     {
       "id": "app.webpc.spreadsheet",
       "name": "Excellent Sheet",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Create and edit spreadsheets with formulas, formatting and multiple sheets, and open or save .xlsx and .csv files.",
       "author": "WebPC",
       "category": "office",
       "sdk": "1.5",
       "icon": "apps/app.webpc.spreadsheet/icon.svg",
-      "package": "apps/app.webpc.spreadsheet/app.webpc.spreadsheet-0.1.2.app",
-      "bytes": 2138465,
-      "sha256": "a6490cfc8c338cad9251887b8c67539f77f42e4cdf8591c5f2a9ae6c45f0c951"
+      "package": "apps/app.webpc.spreadsheet/app.webpc.spreadsheet-0.1.3.app",
+      "bytes": 2138163,
+      "sha256": "0240e0c3e1289572f7bcc2223eb982e8e39d0a51265fd71b5af0bac6891645f5"
     },
     {
       "id": "app.webpc.msgr",
