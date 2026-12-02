@@ -160,15 +160,15 @@
     {
       "id": "app.webpc.pointer",
       "name": "Power Pointer",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "Build presentations with text, shapes, pictures and transitions, arrange your slides in Slide Sorter, present them as a slide show, and open or save .pptx files.",
       "author": "WebPC",
       "category": "office",
       "sdk": "1.5",
       "icon": "apps/app.webpc.pointer/icon.svg",
-      "package": "apps/app.webpc.pointer/app.webpc.pointer-0.2.1.app",
-      "bytes": 650713,
-      "sha256": "37972425c17f468a1dc6bce82a8ed88cea9a3edf96ba4da3cb954091141707c0"
+      "package": "apps/app.webpc.pointer/app.webpc.pointer-0.2.2.app",
+      "bytes": 650174,
+      "sha256": "ef75ce9cb7620b7fedf2f4579278bcae0764b5c32ff15f45d4520b62fcb31eb1"
     },
     {
       "id": "app.webpc.code",
