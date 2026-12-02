@@ -33,7 +33,7 @@ into the package that a pull request then brings to `main`.
 | <img src="apps/app.webpc.code/icon.png" width="24" alt=""> | **Virtual Space Code** | 1.1.2 | WebPC | A full code editor for your projects: edit files and folders, search across them, run commands in the terminal and add extensions. Based on Code - OSS. |
 | <img src="apps/app.webpc.webengine/icon.svg" width="24" alt=""> | **Web Engine** | 0.1.7.1 | WebPC | The engine the web browser uses to display pages: WebKit compiled to WebAssembly, based on InceptionJS 0.1.7. Installed and kept up to date by WebPC. |
 | <img src="apps/org.webamp.player/icon.png" width="24" alt=""> | **Webamp** | 1.1.0 | Webamp | The classic Winamp 2 player, rebuilt for the web: play your music and internet streams, build playlists, tune the equalizer, change skins and watch Milkdrop visualizations. |
-| <img src="apps/app.webpc.words/icon.svg" width="24" alt=""> | **Words Document** | 0.1.1 | WebPC | Write and format documents with fonts, styles, headings, lists and tables, and open or save .docx and .txt files. |
+| <img src="apps/app.webpc.words/icon.svg" width="24" alt=""> | **Words Document** | 0.1.2 | WebPC | Write and format documents with fonts, styles, headings, lists and tables, and open or save .docx and .txt files. |
 <!-- /apps -->
 
 ## Publishing an app

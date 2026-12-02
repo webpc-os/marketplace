@@ -211,15 +211,15 @@
     {
       "id": "app.webpc.words",
       "name": "Words Document",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Write and format documents with fonts, styles, headings, lists and tables, and open or save .docx and .txt files.",
       "author": "WebPC",
       "category": "office",
       "sdk": "1.5",
       "icon": "apps/app.webpc.words/icon.svg",
-      "package": "apps/app.webpc.words/app.webpc.words-0.1.1.app",
-      "bytes": 1594241,
-      "sha256": "7a277dcba88e4d1396e5ccf803e0cb757ebd6dc62f7155bf53e88ccd2b7105d5"
+      "package": "apps/app.webpc.words/app.webpc.words-0.1.2.app",
+      "bytes": 1593173,
+      "sha256": "ad395ca4a50de539d4c927a40c10d4150b1321f1ad359a51b6063723078a8025"
     }
   ]
 }
