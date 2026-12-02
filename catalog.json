@@ -147,15 +147,15 @@
     {
       "id": "app.webpc.paint",
       "name": "Paint",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "Draw, paint and edit pictures with brushes, shapes, text and a full color palette, and open or save PNG, JPEG, BMP and GIF images.",
       "author": "WebPC",
       "category": "accessories",
       "sdk": "1.0",
       "icon": "apps/app.webpc.paint/icon.svg",
-      "package": "apps/app.webpc.paint/app.webpc.paint-0.2.1.app",
-      "bytes": 230596,
-      "sha256": "0b02fbc72c157536399640398677c1e07d566d96dd5665ef8c19acc9c6eb7502"
+      "package": "apps/app.webpc.paint/app.webpc.paint-0.2.2.app",
+      "bytes": 230038,
+      "sha256": "ecafb0cdaba6c22e886edf177af7af971ad1941871fa42c96d5d8cdaf2f623e3"
     },
     {
       "id": "app.webpc.pointer",
