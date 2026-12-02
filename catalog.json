@@ -3,135 +3,135 @@
     {
       "id": "app.webpc.4x4-evolution",
       "name": "4x4 Evolution",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "Race off-road trucks across deserts, forests and canyons, earn money to buy and upgrade your rig, and find the shortcuts the track doesn't show. Plays from your own 4x4 Evolution CD.",
       "author": "Terminal Reality",
       "category": "games",
       "sdk": "1.2",
       "disc": "4x4 Evolution",
       "icon": "apps/app.webpc.4x4-evolution/icon.png",
-      "package": "apps/app.webpc.4x4-evolution/app.webpc.4x4-evolution-1.0.3.app",
-      "bytes": 101804,
-      "sha256": "d63965c2bdb49b489571d4eaba66162b1a830f3ddae87cb03907da2884ae51e1"
+      "package": "apps/app.webpc.4x4-evolution/app.webpc.4x4-evolution-1.0.4.app",
+      "bytes": 101791,
+      "sha256": "1352c368dc4e8fb437d3127db2cfd20c7dd9d730009ce7cd286d2d3c9eecf0f3"
     },
     {
       "id": "app.webpc.ares",
       "name": "Ares",
-      "version": "1.0.0.1",
+      "version": "1.0.0.2",
       "description": "Find, download and share files, play your music and videos, and listen to internet radio, all in one classic app with its own skins and languages.",
       "author": "WebPC",
       "category": "internet",
-      "sdk": "1.29",
+      "sdk": "1.35",
       "icon": "apps/app.webpc.ares/icon.png",
-      "package": "apps/app.webpc.ares/app.webpc.ares-1.0.0.1.app",
-      "bytes": 1298884,
-      "sha256": "ddd512a2e0175963206222fd4ee937aacb212222cf6af9067256e84aec9a6ab5"
+      "package": "apps/app.webpc.ares/app.webpc.ares-1.0.0.2.app",
+      "bytes": 1332273,
+      "sha256": "8acb85b02cdf2b31c87a8f848f11fe2230774f263037345c53704eca9536e11b"
     },
     {
       "id": "app.webpc.beach-head-2002",
       "name": "Beach Head 2002",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "Defend the beach from a fixed gun emplacement against waves of tanks, aircraft and landing craft, switching weapons as the assault grows. Plays from your own Beach Head 2002 CD.",
       "author": "Digital Fusion",
       "category": "games",
       "sdk": "1.2",
       "disc": "Beach Head 2002",
       "icon": "apps/app.webpc.beach-head-2002/icon.png",
-      "package": "apps/app.webpc.beach-head-2002/app.webpc.beach-head-2002-1.0.3.app",
-      "bytes": 100239,
-      "sha256": "bdfe18452a6873e69c1a2ad6e937d8520c539a4cf9fa8f2ae273594575ef7b27"
+      "package": "apps/app.webpc.beach-head-2002/app.webpc.beach-head-2002-1.0.4.app",
+      "bytes": 100209,
+      "sha256": "c13d795a28e8ebf14b4ccde984524809bdcc2af3f065cfa9e22ee8f1b294484a"
     },
     {
       "id": "app.webpc.checkers",
       "name": "Checkers",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "description": "Classic checkers against the computer: move, jump and crown your pieces, offer a draw or resign, and start a new game anytime.",
       "author": "WebPC",
       "category": "games",
       "sdk": "1.0",
       "icon": "apps/app.webpc.checkers/icon.svg",
-      "package": "apps/app.webpc.checkers/app.webpc.checkers-1.0.1.app",
-      "bytes": 12373,
-      "sha256": "8de7b076fac1d51b87040d9ea98adf056af3b99710eba7a915bf5d11f9e13e43"
+      "package": "apps/app.webpc.checkers/app.webpc.checkers-1.0.2.app",
+      "bytes": 12376,
+      "sha256": "675deddf09cd6528b0a5350aa54399545ebb7dafffe542f686f3c30aba8b58d7"
     },
     {
       "id": "net.lax1dude.eaglercraft",
       "name": "Eaglercraft 1.8.8",
-      "version": "1.8.8",
+      "version": "1.8.8.1",
       "description": "Explore a procedurally generated world with virtually infinite terrain made up of three-dimensional blocks represented as voxels. EaglercraftX 1.8 (WASM-GC build of 10/17/2026). Not affiliated with Mojang or Microsoft.",
       "author": "lax1dude",
       "category": "games",
       "sdk": "1.23",
       "icon": "apps/net.lax1dude.eaglercraft/icon.png",
-      "package": "apps/net.lax1dude.eaglercraft/net.lax1dude.eaglercraft-1.8.8.app",
-      "bytes": 11860315,
-      "sha256": "113bc36fb75fe4fcae50af025c98f871c472dfdc0c0bd9435acaa25e1cbd7ba7"
+      "package": "apps/net.lax1dude.eaglercraft/net.lax1dude.eaglercraft-1.8.8.1.app",
+      "bytes": 11860312,
+      "sha256": "474af7eb0684427a62f57074691356a1cbf965e421aa96cf4addc5a2747f562f"
     },
     {
       "id": "app.webpc.spreadsheet",
       "name": "Excellent Sheet",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "description": "Create and edit spreadsheets with formulas, formatting and multiple sheets, and open or save .xlsx and .csv files.",
       "author": "WebPC",
       "category": "office",
       "sdk": "1.5",
       "icon": "apps/app.webpc.spreadsheet/icon.svg",
-      "package": "apps/app.webpc.spreadsheet/app.webpc.spreadsheet-0.1.2.app",
-      "bytes": 2138465,
-      "sha256": "a6490cfc8c338cad9251887b8c67539f77f42e4cdf8591c5f2a9ae6c45f0c951"
+      "package": "apps/app.webpc.spreadsheet/app.webpc.spreadsheet-0.1.3.app",
+      "bytes": 2138163,
+      "sha256": "0240e0c3e1289572f7bcc2223eb982e8e39d0a51265fd71b5af0bac6891645f5"
     },
     {
       "id": "app.webpc.msgr",
       "name": "Live Chat Messenger",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "Chat with your friends on WhatsApp from a classic messenger: a contact list, conversations, emoticons, display pictures and notifications. Messages travel directly between this computer and WhatsApp. Unofficial client: WhatsApp may restrict accounts linked to unofficial apps. Not affiliated with WhatsApp or Meta.",
       "author": "WebPC",
       "category": "internet",
       "sdk": "1.21",
       "icon": "apps/app.webpc.msgr/icon.png",
-      "package": "apps/app.webpc.msgr/app.webpc.msgr-1.0.3.app",
-      "bytes": 2212629,
-      "sha256": "d5032dedbceed76a24fd7441602ff0ee49154b92b8d8a29d817e28c521e1947f"
+      "package": "apps/app.webpc.msgr/app.webpc.msgr-1.0.4.app",
+      "bytes": 2212547,
+      "sha256": "16bc37a8666b7732b51e603eb6f4d4a4b685ee917888cd7745f6af460f027a6b"
     },
     {
       "id": "app.webpc.mugen",
       "name": "M.U.G.E.N",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "description": "Fight one-on-one against the computer or another player, with keyboard or controllers. Comes with Kung Fu Man and the sample content of M.U.G.E.N 1.1 by Elecbyte; copy your own characters and stages to play with them. Not affiliated with Elecbyte.",
       "author": "WebPC",
       "category": "games",
       "sdk": "1.0",
       "icon": "apps/app.webpc.mugen/icon.png",
-      "package": "apps/app.webpc.mugen/app.webpc.mugen-0.2.0.app",
-      "bytes": 1066011,
-      "sha256": "8d3f939fadf67d3640b61f097bb050187498dc57ecf76539239b3f249ac0ad9b"
+      "package": "apps/app.webpc.mugen/app.webpc.mugen-0.2.1.app",
+      "bytes": 1066174,
+      "sha256": "fd6c296567b31903e5ec61aab1b7831bf6a5e90775466e95071e67b5833f16ab"
     },
     {
       "id": "app.webpc.player",
       "name": "Media Player",
-      "version": "0.1.4",
+      "version": "0.1.5",
       "description": "Play music and video, organize your playlists and enjoy your media files with a classic, smooth design.",
       "author": "WebPC",
       "category": "multimedia",
-      "sdk": "1.23",
+      "sdk": "1.35",
       "icon": "apps/app.webpc.player/icon.png",
-      "package": "apps/app.webpc.player/app.webpc.player-0.1.4.app",
-      "bytes": 292390,
-      "sha256": "822b1d53f1abb356621fb2527508b47027c0cf73e2503e4ac8fd281ba1f935c3"
+      "package": "apps/app.webpc.player/app.webpc.player-0.1.5.app",
+      "bytes": 329493,
+      "sha256": "b9f33f1135e7e40da157ffae25e259d30fc7a08cbc985ed20e49c22b6511b6b8"
     },
     {
       "id": "app.webpc.monster-truck-madness-2",
       "name": "Monster Truck Madness 2",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "Race monster trucks through circuits, rally courses and drag strips, pull off stunts and crush everything in your way. Plays from your own Monster Truck Madness 2 CD.",
       "author": "Terminal Reality",
       "category": "games",
       "sdk": "1.2",
       "disc": "Monster Truck Madness 2",
       "icon": "apps/app.webpc.monster-truck-madness-2/icon.png",
-      "package": "apps/app.webpc.monster-truck-madness-2/app.webpc.monster-truck-madness-2-1.0.3.app",
-      "bytes": 102079,
-      "sha256": "768d777e948831b39fd13938c8e7bf55fa0c8179b22cda8c79cb36c318a8f29b"
+      "package": "apps/app.webpc.monster-truck-madness-2/app.webpc.monster-truck-madness-2-1.0.4.app",
+      "bytes": 101902,
+      "sha256": "0128e3a3bbcb66e4a2e43d219df76000c72316f2cd50162572a644900d7b72eb"
     },
     {
       "id": "org.nodejs.node22",
@@ -147,41 +147,41 @@
     {
       "id": "app.webpc.paint",
       "name": "Paint",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "Draw, paint and edit pictures with brushes, shapes, text and a full color palette, and open or save PNG, JPEG, BMP and GIF images.",
       "author": "WebPC",
       "category": "accessories",
       "sdk": "1.0",
       "icon": "apps/app.webpc.paint/icon.svg",
-      "package": "apps/app.webpc.paint/app.webpc.paint-0.2.1.app",
-      "bytes": 230596,
-      "sha256": "0b02fbc72c157536399640398677c1e07d566d96dd5665ef8c19acc9c6eb7502"
+      "package": "apps/app.webpc.paint/app.webpc.paint-0.2.2.app",
+      "bytes": 230038,
+      "sha256": "ecafb0cdaba6c22e886edf177af7af971ad1941871fa42c96d5d8cdaf2f623e3"
     },
     {
       "id": "app.webpc.pointer",
       "name": "Power Pointer",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "Build presentations with text, shapes, pictures and transitions, arrange your slides in Slide Sorter, present them as a slide show, and open or save .pptx files.",
       "author": "WebPC",
       "category": "office",
       "sdk": "1.5",
       "icon": "apps/app.webpc.pointer/icon.svg",
-      "package": "apps/app.webpc.pointer/app.webpc.pointer-0.2.1.app",
-      "bytes": 650713,
-      "sha256": "37972425c17f468a1dc6bce82a8ed88cea9a3edf96ba4da3cb954091141707c0"
+      "package": "apps/app.webpc.pointer/app.webpc.pointer-0.2.2.app",
+      "bytes": 650174,
+      "sha256": "ef75ce9cb7620b7fedf2f4579278bcae0764b5c32ff15f45d4520b62fcb31eb1"
     },
     {
       "id": "app.webpc.code",
       "name": "Virtual Space Code",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "description": "A full code editor for your projects: edit files and folders, search across them, run commands in the terminal and add extensions. Based on Code - OSS.",
       "author": "WebPC",
       "category": "development",
       "sdk": "1.3",
       "icon": "apps/app.webpc.code/icon.png",
-      "package": "apps/app.webpc.code/app.webpc.code-1.1.2.app",
-      "bytes": 24807764,
-      "sha256": "d6f27cacf88979e32358ad721e09aeef59ea2e7b2f87adc1fb06fe266346d195"
+      "package": "apps/app.webpc.code/app.webpc.code-1.1.3.app",
+      "bytes": 24803478,
+      "sha256": "c874c29f56c6c69f7a0cd24fa1917c9bb9f347e0a6749bc8b5e78f950ee0c2a4"
     },
     {
       "id": "app.webpc.webengine",
@@ -198,28 +198,28 @@
     {
       "id": "org.webamp.player",
       "name": "Webamp",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "The classic Winamp 2 player, rebuilt for the web: play your music and internet streams, build playlists, tune the equalizer, change skins and watch Milkdrop visualizations.",
       "author": "Webamp",
       "category": "multimedia",
       "sdk": "1.37",
       "icon": "apps/org.webamp.player/icon.png",
-      "package": "apps/org.webamp.player/org.webamp.player-1.1.0.app",
-      "bytes": 658098,
-      "sha256": "ab78ff0f2f11bce3f5056129efcb40a708c114ca684b82cf1f2d7d73934bd95c"
+      "package": "apps/org.webamp.player/org.webamp.player-1.1.1.app",
+      "bytes": 658235,
+      "sha256": "7bd7b0cf04e5c5798766ec9c9756992c455659de4ca147c0b7e0e50633f61913"
     },
     {
       "id": "app.webpc.words",
       "name": "Words Document",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "description": "Write and format documents with fonts, styles, headings, lists and tables, and open or save .docx and .txt files.",
       "author": "WebPC",
       "category": "office",
       "sdk": "1.5",
       "icon": "apps/app.webpc.words/icon.svg",
-      "package": "apps/app.webpc.words/app.webpc.words-0.1.1.app",
-      "bytes": 1594241,
-      "sha256": "7a277dcba88e4d1396e5ccf803e0cb757ebd6dc62f7155bf53e88ccd2b7105d5"
+      "package": "apps/app.webpc.words/app.webpc.words-0.1.2.app",
+      "bytes": 1593173,
+      "sha256": "ad395ca4a50de539d4c927a40c10d4150b1321f1ad359a51b6063723078a8025"
     }
   ]
 }
