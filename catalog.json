@@ -122,16 +122,16 @@
     {
       "id": "app.webpc.monster-truck-madness-2",
       "name": "Monster Truck Madness 2",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "Race monster trucks through circuits, rally courses and drag strips, pull off stunts and crush everything in your way. Plays from your own Monster Truck Madness 2 CD.",
       "author": "Terminal Reality",
       "category": "games",
       "sdk": "1.2",
       "disc": "Monster Truck Madness 2",
       "icon": "apps/app.webpc.monster-truck-madness-2/icon.png",
-      "package": "apps/app.webpc.monster-truck-madness-2/app.webpc.monster-truck-madness-2-1.0.3.app",
-      "bytes": 102079,
-      "sha256": "768d777e948831b39fd13938c8e7bf55fa0c8179b22cda8c79cb36c318a8f29b"
+      "package": "apps/app.webpc.monster-truck-madness-2/app.webpc.monster-truck-madness-2-1.0.4.app",
+      "bytes": 101902,
+      "sha256": "0128e3a3bbcb66e4a2e43d219df76000c72316f2cd50162572a644900d7b72eb"
     },
     {
       "id": "org.nodejs.node22",
