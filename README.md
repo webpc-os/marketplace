@@ -18,7 +18,7 @@ into the package that a pull request then brings to `main`.
 | | App | Version | By | |
 |---|---|---|---|---|
 | <img src="apps/app.webpc.4x4-evolution/icon.png" width="24" alt=""> | **4x4 Evolution** | 1.0.3 | Terminal Reality | Race off-road trucks across deserts, forests and canyons, earn money to buy and upgrade your rig, and find the shortcuts the track doesn't show. Plays from your own 4x4 Evolution CD. |
-| <img src="apps/app.webpc.ares/icon.png" width="24" alt=""> | **Ares** | 1.0.0.1 | WebPC | Find, download and share files, play your music and videos, and listen to internet radio, all in one classic app with its own skins and languages. |
+| <img src="apps/app.webpc.ares/icon.png" width="24" alt=""> | **Ares** | 1.0.0.2 | WebPC | Find, download and share files, play your music and videos, and listen to internet radio, all in one classic app with its own skins and languages. |
 | <img src="apps/app.webpc.beach-head-2002/icon.png" width="24" alt=""> | **Beach Head 2002** | 1.0.3 | Digital Fusion | Defend the beach from a fixed gun emplacement against waves of tanks, aircraft and landing craft, switching weapons as the assault grows. Plays from your own Beach Head 2002 CD. |
 | <img src="apps/app.webpc.checkers/icon.svg" width="24" alt=""> | **Checkers** | 1.0.1 | WebPC | Classic checkers against the computer: move, jump and crown your pieces, offer a draw or resign, and start a new game anytime. |
 | <img src="apps/net.lax1dude.eaglercraft/icon.png" width="24" alt=""> | **Eaglercraft 1.8.8** | 1.8.8 | lax1dude | Explore a procedurally generated world with virtually infinite terrain made up of three-dimensional blocks represented as voxels. EaglercraftX 1.8 (WASM-GC build of 10/17/2026). Not affiliated with Mojang or Microsoft. |
