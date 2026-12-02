@@ -57,15 +57,15 @@
     {
       "id": "net.lax1dude.eaglercraft",
       "name": "Eaglercraft 1.8.8",
-      "version": "1.8.8",
+      "version": "1.8.8.1",
       "description": "Explore a procedurally generated world with virtually infinite terrain made up of three-dimensional blocks represented as voxels. EaglercraftX 1.8 (WASM-GC build of 10/17/2026). Not affiliated with Mojang or Microsoft.",
       "author": "lax1dude",
       "category": "games",
       "sdk": "1.23",
       "icon": "apps/net.lax1dude.eaglercraft/icon.png",
-      "package": "apps/net.lax1dude.eaglercraft/net.lax1dude.eaglercraft-1.8.8.app",
-      "bytes": 11860315,
-      "sha256": "113bc36fb75fe4fcae50af025c98f871c472dfdc0c0bd9435acaa25e1cbd7ba7"
+      "package": "apps/net.lax1dude.eaglercraft/net.lax1dude.eaglercraft-1.8.8.1.app",
+      "bytes": 11860312,
+      "sha256": "474af7eb0684427a62f57074691356a1cbf965e421aa96cf4addc5a2747f562f"
     },
     {
       "id": "app.webpc.spreadsheet",
