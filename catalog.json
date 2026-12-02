@@ -96,15 +96,15 @@
     {
       "id": "app.webpc.mugen",
       "name": "M.U.G.E.N",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "description": "Fight one-on-one against the computer or another player, with keyboard or controllers. Comes with Kung Fu Man and the sample content of M.U.G.E.N 1.1 by Elecbyte; copy your own characters and stages to play with them. Not affiliated with Elecbyte.",
       "author": "WebPC",
       "category": "games",
       "sdk": "1.0",
       "icon": "apps/app.webpc.mugen/icon.png",
-      "package": "apps/app.webpc.mugen/app.webpc.mugen-0.2.1.app",
-      "bytes": 1066174,
-      "sha256": "fd6c296567b31903e5ec61aab1b7831bf6a5e90775466e95071e67b5833f16ab"
+      "package": "apps/app.webpc.mugen/app.webpc.mugen-0.2.2.app",
+      "bytes": 1067743,
+      "sha256": "f799cc0730bd9b01561d8323ed783b478da4c35c09b6d07b64251640cefb9595"
     },
     {
       "id": "app.webpc.player",
