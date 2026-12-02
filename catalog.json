@@ -30,16 +30,16 @@
     {
       "id": "app.webpc.beach-head-2002",
       "name": "Beach Head 2002",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "description": "Defend the beach from a fixed gun emplacement against waves of tanks, aircraft and landing craft, switching weapons as the assault grows. Plays from your own Beach Head 2002 CD.",
       "author": "Digital Fusion",
       "category": "games",
       "sdk": "1.2",
       "disc": "Beach Head 2002",
       "icon": "apps/app.webpc.beach-head-2002/icon.png",
-      "package": "apps/app.webpc.beach-head-2002/app.webpc.beach-head-2002-1.0.3.app",
-      "bytes": 100239,
-      "sha256": "bdfe18452a6873e69c1a2ad6e937d8520c539a4cf9fa8f2ae273594575ef7b27"
+      "package": "apps/app.webpc.beach-head-2002/app.webpc.beach-head-2002-1.0.4.app",
+      "bytes": 100209,
+      "sha256": "c13d795a28e8ebf14b4ccde984524809bdcc2af3f065cfa9e22ee8f1b294484a"
     },
     {
       "id": "app.webpc.checkers",
