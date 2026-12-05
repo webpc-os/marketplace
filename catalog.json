@@ -109,15 +109,15 @@
     {
       "id": "app.webpc.player",
       "name": "Media Player",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "description": "Play music and video, organize your playlists and enjoy your media files with a classic, smooth design.",
       "author": "WebPC",
       "category": "multimedia",
       "sdk": "1.35",
       "icon": "apps/app.webpc.player/icon.png",
-      "package": "apps/app.webpc.player/app.webpc.player-0.1.6.app",
-      "bytes": 329607,
-      "sha256": "19ff5ece5aec469bc6192e181258809e6c527344767a0931eadf9fc92cb3f49d"
+      "package": "apps/app.webpc.player/app.webpc.player-0.1.7.app",
+      "bytes": 329521,
+      "sha256": "9a04f9281580c212836351f46c54d1f8fabc64115035180c649e78953412dad3"
     },
     {
       "id": "app.webpc.monster-truck-madness-2",
