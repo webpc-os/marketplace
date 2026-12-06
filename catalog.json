@@ -17,15 +17,15 @@
     {
       "id": "app.webpc.ares",
       "name": "Ares",
-      "version": "1.0.0.2",
+      "version": "1.0.0.3",
       "description": "Find, download and share files, play your music and videos, and listen to internet radio, all in one classic app with its own skins and languages.",
       "author": "WebPC",
       "category": "internet",
       "sdk": "1.35",
       "icon": "apps/app.webpc.ares/icon.png",
-      "package": "apps/app.webpc.ares/app.webpc.ares-1.0.0.2.app",
-      "bytes": 1332273,
-      "sha256": "8acb85b02cdf2b31c87a8f848f11fe2230774f263037345c53704eca9536e11b"
+      "package": "apps/app.webpc.ares/app.webpc.ares-1.0.0.3.app",
+      "bytes": 1333692,
+      "sha256": "77f6bfd1f94b355bc2969d5b25ed8f78af51e347056ca7576fe684cfb6e17e16"
     },
     {
       "id": "app.webpc.beach-head-2002",
