@@ -134,6 +134,19 @@
       "sha256": "0128e3a3bbcb66e4a2e43d219df76000c72316f2cd50162572a644900d7b72eb"
     },
     {
+      "id": "app.webpc.moviemaker",
+      "name": "Movie Maker",
+      "version": "0.1.0",
+      "description": "Turn your clips, pictures and music into movies: arrange them on a timeline, add transitions, titles and effects, and save the finished video.",
+      "author": "WebPC",
+      "category": "multimedia",
+      "sdk": "1.41",
+      "icon": "apps/app.webpc.moviemaker/icon.png",
+      "package": "apps/app.webpc.moviemaker/app.webpc.moviemaker-0.1.0.app",
+      "bytes": 4731707,
+      "sha256": "e0d52fea02a8feda701577861a7f248796ca43f9eca67c402a395a231f637508"
+    },
+    {
       "id": "org.nodejs.node22",
       "name": "Node.js 22",
       "version": "22.23.5.2",
@@ -169,6 +182,19 @@
       "package": "apps/app.webpc.pointer/app.webpc.pointer-0.2.2.app",
       "bytes": 650174,
       "sha256": "ef75ce9cb7620b7fedf2f4579278bcae0764b5c32ff15f45d4520b62fcb31eb1"
+    },
+    {
+      "id": "app.webpc.reshacker",
+      "name": "Resource Hacker",
+      "version": "1.0.0",
+      "description": "View, modify, add, rename and delete the resources of WebPC packages: their icons, pictures, strings, scripts and manifest.",
+      "author": "WebPC",
+      "category": "development",
+      "sdk": "1.48",
+      "icon": "apps/app.webpc.reshacker/icon.png",
+      "package": "apps/app.webpc.reshacker/app.webpc.reshacker-1.0.0.app",
+      "bytes": 91320,
+      "sha256": "105e89e34956e1d41d5483e163ee1586903e3f7edbb66152d1764baf0c082156"
     },
     {
       "id": "app.webpc.code",
