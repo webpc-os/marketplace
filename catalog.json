@@ -83,15 +83,15 @@
     {
       "id": "app.webpc.msgr",
       "name": "Live Chat Messenger",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "description": "Chat with your friends on WhatsApp from a classic messenger: a contact list, conversations, emoticons, display pictures and notifications. Messages travel directly between this computer and WhatsApp. Unofficial client: WhatsApp may restrict accounts linked to unofficial apps. Not affiliated with WhatsApp or Meta.",
       "author": "WebPC",
       "category": "internet",
       "sdk": "1.21",
       "icon": "apps/app.webpc.msgr/icon.png",
-      "package": "apps/app.webpc.msgr/app.webpc.msgr-1.0.6.app",
-      "bytes": 2213921,
-      "sha256": "ddc27516f19b775cb3af4594aea49bcf08e070a4619aac7497d16decbb137eae"
+      "package": "apps/app.webpc.msgr/app.webpc.msgr-1.0.7.app",
+      "bytes": 2214090,
+      "sha256": "bf268e452728fdbd6fb49ad4094fc484af0865411af4014b25c64319752ac0a5"
     },
     {
       "id": "app.webpc.mugen",
@@ -195,6 +195,19 @@
       "package": "apps/app.webpc.reshacker/app.webpc.reshacker-1.0.0.app",
       "bytes": 91320,
       "sha256": "105e89e34956e1d41d5483e163ee1586903e3f7edbb66152d1764baf0c082156"
+    },
+    {
+      "id": "app.webpc.snes9x",
+      "name": "Snes9x",
+      "version": "1.1.0",
+      "description": "Play Super Nintendo games from your own ROMs with keyboard or controllers, and pick up right where you left off with saved progress.",
+      "author": "WebPC; emulator by Snes9x and wasm-gaming",
+      "category": "games",
+      "sdk": "1.52",
+      "icon": "apps/app.webpc.snes9x/icon.png",
+      "package": "apps/app.webpc.snes9x/app.webpc.snes9x-1.1.0.app",
+      "bytes": 340057,
+      "sha256": "4a9b2049cec5c7dc3c54aee118e408952981d854a10ab068ea448ce5feda8a31"
     },
     {
       "id": "app.webpc.code",
