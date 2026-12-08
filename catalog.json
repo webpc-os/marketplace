@@ -199,15 +199,15 @@
     {
       "id": "app.webpc.snes9x",
       "name": "Snes9x",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "description": "Play Super Nintendo games from your own ROMs with keyboard or controllers, and pick up right where you left off with saved progress.",
       "author": "WebPC",
       "category": "games",
       "sdk": "1.52",
       "icon": "apps/app.webpc.snes9x/icon.png",
-      "package": "apps/app.webpc.snes9x/app.webpc.snes9x-1.1.2.app",
-      "bytes": 340348,
-      "sha256": "c8f9117323e6ce024f4b421f56e4441778c8d82253c3559fdbff3e08c60ffd81"
+      "package": "apps/app.webpc.snes9x/app.webpc.snes9x-1.1.3.app",
+      "bytes": 340371,
+      "sha256": "e2f0dab905b7909bac976e2a890caa1ec8ec781476e81daa05a7b7bb5bd23be0"
     },
     {
       "id": "app.webpc.code",
