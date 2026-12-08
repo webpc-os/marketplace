@@ -17,15 +17,15 @@
     {
       "id": "app.webpc.ares",
       "name": "Ares",
-      "version": "1.0.0.4",
+      "version": "1.0.0.5",
       "description": "Find, download and share files, play your music and videos, and listen to internet radio, all in one classic app with its own skins and languages.",
       "author": "WebPC",
       "category": "internet",
       "sdk": "1.35",
       "icon": "apps/app.webpc.ares/icon.png",
-      "package": "apps/app.webpc.ares/app.webpc.ares-1.0.0.4.app",
-      "bytes": 1334334,
-      "sha256": "04fbe58791fe239b371efb9abb19eff3d811d41c2660af29bf2608bc07de6621"
+      "package": "apps/app.webpc.ares/app.webpc.ares-1.0.0.5.app",
+      "bytes": 1334424,
+      "sha256": "4a8064bc0e079c169a7f032d25d5094d64c20414436ae84355ce3fd6c3e3fb4c"
     },
     {
       "id": "app.webpc.beach-head-2002",
@@ -83,15 +83,15 @@
     {
       "id": "app.webpc.msgr",
       "name": "Live Chat Messenger",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "description": "Chat with your friends on WhatsApp from a classic messenger: a contact list, conversations, emoticons, display pictures and notifications. Messages travel directly between this computer and WhatsApp. Unofficial client: WhatsApp may restrict accounts linked to unofficial apps. Not affiliated with WhatsApp or Meta.",
       "author": "WebPC",
       "category": "internet",
       "sdk": "1.21",
       "icon": "apps/app.webpc.msgr/icon.png",
-      "package": "apps/app.webpc.msgr/app.webpc.msgr-1.0.7.app",
-      "bytes": 2214090,
-      "sha256": "bf268e452728fdbd6fb49ad4094fc484af0865411af4014b25c64319752ac0a5"
+      "package": "apps/app.webpc.msgr/app.webpc.msgr-1.0.8.app",
+      "bytes": 2214095,
+      "sha256": "69022827cd5a0f999054962e9fe17384ea2d6ff48e828cc9b97fa6cb5ed27cb0"
     },
     {
       "id": "app.webpc.mugen",
