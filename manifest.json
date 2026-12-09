@@ -1,7 +1,7 @@
 {
   "id": "app.webpc.neo-arcade",
   "name": "Neo Arcade",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Play Neo Geo and classic arcade games from your own ROMs with keyboard or controller, fully offline. Put your ROMs in its folder and they appear ready to play.",
   "author": "WebPC",
   "category": "games",
@@ -9,16 +9,16 @@
   "sdk": "1.0",
   "entry": "index.html",
   "window": {
-    "width": 900,
-    "height": 620,
-    "minWidth": 640,
-    "minHeight": 440,
-    "single": true,
-    "titleBar": false
+    "width": 640,
+    "height": 480,
+    "minWidth": 320,
+    "minHeight": 240,
+    "single": true
   },
   "folders": [
     "roms",
     "snaps",
-    "saves"
+    "saves",
+    "theme"
   ]
 }

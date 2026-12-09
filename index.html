@@ -4,41 +4,56 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Neo Arcade</title>
-    <link rel="stylesheet" href="/sdk/coyota.css" />
+    <link rel="stylesheet" href="/sdk/webpc.css" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <!-- NeoRAGEx's look: its own title bar (three lights), its menu bar with the ROM
-         and BIOS count, the ROM browser with thumbnails, the screen and a status line. -->
-    <header class="bar" data-window-drag>
-      <span class="lights">
-        <button class="light close" data-window-action="close" aria-label="Cerrar" data-tooltip="Cerrar"></button>
-        <button class="light min" data-window-action="minimize" aria-label="Minimizar" data-tooltip="Minimizar"></button>
-        <button class="light max" data-window-action="maximize" aria-label="Maximizar" data-tooltip="Maximizar"></button>
-      </span>
-      <span class="title">Neo Arcade</span>
-    </header>
-    <nav class="toolbar" id="menubar" role="menubar"></nav>
-    <div class="body">
-      <aside class="list">
-        <div class="lh">Biblioteca · <span id="count">0</span></div>
-        <ul class="games" id="games" tabindex="0" role="listbox" aria-label="Juegos"></ul>
-        <button class="folder" id="folder" data-tooltip="Vuelve a leer App Files/Neo Arcade/roms (F5)">Volver a leer las ROMs</button>
-      </aside>
-      <main class="main">
-        <div class="screen" id="screen">
-          <img class="snap" id="snap" alt="" hidden />
-          <div class="empty" id="empty"></div>
-          <canvas id="canvas" hidden></canvas>
+    <!-- The RAGE theme: NeoRAGEx's frontend at 640 x 480 (its five framed panels, blue
+         buttons and scroll bar, its pixel letters), scaled to the window. The frames are
+         traced when the app opens, as NeoRAGEx draws them. -->
+    <div class="stage" id="stage">
+      <div class="bg" id="bg"></div>
+      <div class="veil" style="left: 15px; top: 15px; width: 190px; height: 280px"></div>
+      <div class="veil" style="left: 238px; top: 15px; width: 387px; height: 258px"></div>
+      <div class="veil" style="left: 15px; top: 325px; width: 190px; height: 133px"></div>
+      <div class="veil" style="left: 238px; top: 325px; width: 387px; height: 133px"></div>
+
+      <section class="panel" id="gamelist" style="left: 5px; top: 5px; width: 210px; height: 300px">
+        <h2 class="title" id="listTitle">JUEGOS (0/0)</h2>
+        <ul class="list late" id="games" role="listbox" tabindex="0" aria-label="Juegos"></ul>
+        <div class="scroll late" id="scroll" aria-hidden="true">
+          <div class="arrow up" data-step="-1"></div>
+          <div class="track" id="track"><div class="thumb" id="thumb"></div></div>
+          <div class="arrow down" data-step="1"></div>
         </div>
-        <footer class="status">
-          <span class="now" id="now"></span>
-          <span class="state" id="state"></span>
-        </footer>
-      </main>
+      </section>
+
+      <section class="panel" style="left: 228px; top: 5px; width: 407px; height: 278px">
+        <h2 class="title">OPCIONES</h2>
+        <nav class="menu late" id="menu" aria-label="Opciones"></nav>
+      </section>
+
+      <button class="btn late" id="launch" style="left: 254px; top: 290px">JUGAR</button>
+      <button class="btn late" id="import" style="left: 392px; top: 290px">IMPORTAR</button>
+      <button class="btn late" id="exit" style="left: 530px; top: 290px">SALIR</button>
+
+      <section class="panel" style="left: 5px; top: 315px; width: 210px; height: 153px">
+        <h2 class="title">VISTA PREVIA</h2>
+        <div class="preview late" id="preview"><img id="snap" alt="" hidden /></div>
+      </section>
+
+      <section class="panel" style="left: 228px; top: 315px; width: 407px; height: 153px">
+        <h2 class="title">EVENTOS</h2>
+        <div class="events late" id="events" role="log" aria-live="polite"></div>
+      </section>
+
+      <footer class="footer"><span>WebPC</span><span id="version">ver.0.4.0</span><span>FinalBurn Neo</span></footer>
+      <svg class="frames" id="frames" viewBox="0 0 640 480" aria-hidden="true"></svg>
     </div>
-    <ul class="dropdown" id="dropdown" role="menu" hidden></ul>
-    <script src="/sdk/coyota.js"></script>
+    <!-- The game, over the whole window while it plays. -->
+    <div class="game" id="game" hidden><canvas id="canvas" tabindex="0"></canvas></div>
+
+    <script src="/sdk/webpc.js"></script>
     <script src="nostalgist.js"></script>
     <script src="games.js"></script>
     <script src="app.js"></script>

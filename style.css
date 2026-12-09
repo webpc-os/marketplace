@@ -1,376 +1,324 @@
-/* Neo Arcade in NeoRAGEx's look (as neoragex.net draws its window): deep navy, the
-   ROM browser with thumbnails and a blue selection, Russo One for titles and labels,
-   Exo 2 for the rest, gold for what is ready, green for what plays. */
+/* The RAGE theme: NeoRAGEx 5.2's frontend, measured from it pixel by pixel at 640 x 480.
+   Its frames are a 10 px blue tube (five tones), its panels darken the picture behind them to
+   half, its buttons and scroll bar are flat blue lit top-left, and its letters are its own pixel
+   fonts (fonts/, RAGE and RAGE Tall), crisp at 11 and 19 px. */
 @font-face {
-  font-family: 'Russo One';
-  src: url('type/russo-one.woff2') format('woff2');
+  font-family: 'RAGE';
+  src: url('fonts/rage.woff') format('woff');
   font-display: block;
 }
 @font-face {
-  font-family: 'Exo 2';
-  src: url('type/exo2.woff2') format('woff2');
-  font-weight: 100 900;
+  font-family: 'RAGE Tall';
+  src: url('fonts/rage-tall.woff') format('woff');
   font-display: block;
 }
 :root {
-  --display: 'Russo One', 'Segoe UI', system-ui, sans-serif;
-  --text-font: 'Exo 2', 'Segoe UI', system-ui, sans-serif;
-  --window: #0b0e1c;
-  --bar: #11152a;
-  --toolbar: #0c1020;
-  --line: #1d2240;
-  --list: #090c16;
-  --main: #07090f;
-  --text: #aab3d6;
-  --dim: #8a90b5;
-  --faint: #5a627f;
-  --menu-dim: #7a82a8;
-  --blue: #2e4db0;
-  --blue-dark: #243d8c;
-  --blue-edge: #5b78d8;
-  --gold: #ffb43d;
-  --ok: #6fe0a8;
-  --warn: #ffb43d;
-  --bad: #ff6b6b;
+  --tube-1: #000068;
+  --tube-2: #000098;
+  --tube-3: #0000c0;
+  --tube-4: #0000e0;
+  --tube-5: #0000f0;
+  --light: #00a0f0;
+  --dark: #000070;
+  --button: #0000f0;
+  --bar: #0050f0;
+  --track: #f0f0f0;
+  --white: #f0f0f0;
+  --list: #909090;
+  --dim: #9090c0;
   color-scheme: dark;
+}
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: none;
 }
 html,
 body {
   height: 100%;
   margin: 0;
-}
-body {
-  display: flex;
-  flex-direction: column;
-  background: var(--window);
-  color: var(--text);
-  font: 500 13px/1.35 var(--text-font);
-  user-select: none;
-  overflow: hidden;
-}
-button {
-  min-width: 0;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: none;
-  box-shadow: none;
-  color: inherit;
-  font: inherit;
-  cursor: default;
-}
-
-/* --- Title bar: three lights, the name. --- */
-.bar {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 14px;
-  background: var(--bar);
-  border-bottom: 1px solid var(--line);
-}
-.lights {
-  display: flex;
-  gap: 7px;
-}
-.light {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-}
-.light.close {
-  background: #ff5f57;
-}
-.light.min {
-  background: #febc2e;
-}
-.light.max {
-  background: #28c840;
-}
-.light:hover {
-  filter: brightness(1.15);
-}
-.title {
-  margin-left: 8px;
-  color: var(--dim);
-  font: 12px/1 var(--display);
-  letter-spacing: 1px;
-}
-
-/* --- Menu bar, the ROM and BIOS count on the right. --- */
-.toolbar {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 8px;
-  background: var(--toolbar);
-  border-bottom: 1px solid var(--line);
-  font-size: 13px;
-}
-.toolbar .item {
-  padding: 4px 8px;
-  border-radius: 5px;
-  color: var(--text);
-  letter-spacing: 0.2px;
-}
-.toolbar .item:hover,
-.toolbar .item[aria-expanded='true'] {
-  background: #1a2040;
-  color: #fff;
-}
-.toolbar .sp {
-  flex: 1;
-}
-.toolbar .tb {
-  padding-right: 6px;
-  color: var(--menu-dim);
-  font: 11px/1 var(--display);
-  letter-spacing: 0.6px;
-}
-.toolbar .acc {
-  color: var(--gold);
-}
-.toolbar .no {
-  color: var(--bad);
-}
-.dropdown {
-  position: fixed;
-  z-index: 10;
-  min-width: 230px;
-  margin: 0;
-  padding: 5px;
-  list-style: none;
-  background: #10142a;
-  border: 1px solid #262c52;
-  border-radius: 8px;
-  box-shadow: 0 12px 34px rgb(0 0 0 / 0.5);
-  font-size: 13px;
-}
-.dropdown li {
-  display: flex;
-  gap: 16px;
-  padding: 6px 10px;
-  border-radius: 5px;
-  color: var(--text);
-}
-.dropdown li:hover:not(.off):not(.sep) {
-  background: linear-gradient(90deg, var(--blue), var(--blue-dark));
-  color: #fff;
-}
-.dropdown li .k {
-  margin-left: auto;
-  color: var(--faint);
-  font: 11px/1.6 var(--display);
-}
-.dropdown li:hover .k {
-  color: #c9d3ff;
-}
-.dropdown li.on::before {
-  content: '✓';
-  margin: 0 -10px 0 -2px;
-  width: 0;
-  overflow: visible;
-}
-.dropdown li.off {
-  opacity: 0.4;
-}
-.dropdown li.sep {
-  height: 1px;
-  margin: 4px 6px;
-  padding: 0;
-  background: var(--line);
-}
-
-/* --- The ROM browser. --- */
-.body {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template-columns: 250px 1fr;
-  background: var(--main);
-}
-.list {
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  padding: 8px;
-  background: var(--list);
-  border-right: 1px solid var(--line);
-}
-.lh {
-  padding: 6px 8px 10px;
-  color: var(--faint);
-  font: 11px/1 var(--display);
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-}
-.games {
-  flex: 1;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-  outline: none;
-  scrollbar-color: #232a48 transparent;
-}
-.games li {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 6px 8px;
-  margin-bottom: 3px;
-  border-radius: 6px;
-}
-.games li:hover {
-  background: rgb(255 255 255 / 0.03);
-}
-.games li[aria-selected='true'] {
-  background: linear-gradient(90deg, var(--blue), var(--blue-dark));
-}
-.games .thumb {
-  flex: none;
-  width: 50px;
-  height: 36px;
-  border: 1px solid #232a48;
-  border-radius: 4px;
-  background: #11152a center / cover no-repeat;
-  color: var(--faint);
-  font: 9px/36px var(--display);
-  letter-spacing: 0.5px;
-  text-align: center;
-  overflow: hidden;
-}
-.games li[aria-selected='true'] .thumb {
-  border-color: var(--blue-edge);
-}
-.games .name {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--text);
-  font-size: 14px;
-}
-.games li[aria-selected='true'] .name {
-  color: #fff;
-}
-.games .note {
-  display: block;
-  padding: 14px 8px;
-  color: var(--faint);
-  font-size: 12px;
-  line-height: 1.6;
-  white-space: normal;
-}
-.folder {
-  margin-top: 6px;
-  padding: 7px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--dim);
-  font: 11px/1 var(--display);
-  letter-spacing: 0.5px;
-}
-.folder:hover {
-  border-color: var(--blue-edge);
-  color: #fff;
-}
-
-/* --- The screen and the status line. --- */
-.main {
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 14px;
-}
-.screen {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--line);
-  border-radius: 6px;
   background: #000;
   overflow: hidden;
 }
-.snap {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  image-rendering: pixelated;
+body {
+  user-select: none;
 }
-#canvas {
+button {
+  all: unset;
+}
+
+/* ------------------------------------------------------------ the stage */
+
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 640px;
+  height: 480px;
+  overflow: hidden;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  color: var(--white);
+  font: 11px/11px 'RAGE', monospace;
+  /* NeoRAGEx's yellow arrow, as remembered */
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='22' viewBox='0 0 16 22'%3E%3Cpath d='M1 1 L1 17 L5 13 L8 20 L11 19 L8 12 L14 12 Z' fill='%23f8e000' stroke='%23000' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 1 1, default;
+}
+.bg {
+  position: absolute;
+  inset: 0 0 16px 0;
+  background:
+    repeating-linear-gradient(115deg, rgb(120 110 255 / 7%) 0 2px, transparent 2px 9px),
+    radial-gradient(120% 90% at 70% 30%, #5a46e0 0%, #2a1c8c 38%, #120a4a 70%, #05031c 100%);
+  background-size: cover;
+  background-position: center;
+}
+.bg.picture {
+  background: var(--picture) center / cover no-repeat;
+}
+.footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16px;
+  padding: 0 10px;
+  display: flex;
+  justify-content: space-between;
+  background: #000;
+  line-height: 16px;
+}
+
+/* The frames, traced from each panel's bottom-left corner (app.js draws them). */
+svg.frames {
   position: absolute;
   inset: 0;
-  margin: auto;
+  z-index: 1;
+  pointer-events: none;
+}
+.drawing svg.frames path {
+  animation: trace 2s linear forwards;
+}
+@keyframes trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.veil {
+  position: absolute;
+  background: rgb(0 4 40 / 50%);
+  opacity: 0;
+}
+.panel {
+  position: absolute;
+  z-index: 2;
+  margin: 0;
+}
+/* A title is written on the frame's top bar once its trace has gone past it. */
+.title {
+  position: absolute;
+  top: -1px;
+  left: 20px;
+  margin: 0;
+  font: 11px/11px 'RAGE', monospace;
+  font-weight: normal;
+  white-space: nowrap;
+  opacity: 0;
+}
+.drawing .title {
+  opacity: 1;
+  transition: opacity 0s var(--at, 0ms);
+}
+.late {
+  opacity: 0;
+}
+.shown .late,
+.shown .veil {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------ the game list */
+
+.list {
+  position: absolute;
+  left: 15px;
+  top: 8px;
+  width: 172px;
+  height: 285px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+  outline: none;
+}
+.list li {
+  height: 15px;
+  font: 11px/15px 'RAGE', monospace;
+  color: var(--list);
+  text-shadow: 1px 0 #000, 1px 1px #000;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.list li[aria-selected='true'] {
+  color: #fff;
+}
+.list:focus-visible li[aria-selected='true'] {
+  outline: 1px dotted #fff;
+  outline-offset: -1px;
+}
+.list li.note {
+  white-space: normal;
+  height: auto;
+  color: var(--white);
+}
+
+/* The scroll bar: 12 px against the frame; arrow boxes 12 x 12 and a 26 px thumb in #0050f0,
+   lit top and left, a dark bottom row (over the light in the corner), no dark right edge;
+   a white track; white 5-3-1 px arrows. */
+.scroll {
+  position: absolute;
+  left: 189px;
+  top: 10px;
+  width: 12px;
+  height: 286px;
+  background: var(--track);
+}
+.scroll .arrow,
+.scroll .thumb {
+  position: absolute;
+  left: 0;
+  width: 12px;
+  background: var(--bar);
+  box-shadow: inset 0 -1px 0 var(--dark), inset 1px 1px 0 var(--light);
+}
+.scroll .arrow {
+  height: 12px;
+}
+.scroll .arrow.up {
+  top: 0;
+}
+.scroll .arrow.down {
+  bottom: 0;
+}
+.scroll .arrow::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  width: 5px;
+  height: 3px;
+  background: no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='5' height='3' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h1v1h1v1h1v1H0V2h1V1h1z' fill='%23f8fcf8'/%3E%3C/svg%3E");
+}
+.scroll .arrow.up::after {
+  top: 4px;
+}
+.scroll .arrow.down::after {
+  top: 5px;
+  transform: scaleY(-1);
+}
+.scroll .track {
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 12px;
+  height: 262px;
+}
+.scroll .thumb {
+  top: 0;
+  height: 26px;
+}
+
+/* ------------------------------------------------------------ options, buttons */
+
+.menu {
+  position: absolute;
+  inset: 37px 1px 0 0;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+.menu button {
+  font: 19px/30px 'RAGE Tall', monospace;
+  color: #f8fcf8;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.menu button:hover,
+.menu button:focus-visible {
+  color: var(--light);
+}
+.menu button[aria-disabled='true'] {
+  color: var(--dim);
+}
+.btn {
+  position: absolute;
+  z-index: 2;
+  width: 80px;
+  height: 20px;
+  background: var(--button);
+  box-shadow: inset -1px -1px 0 var(--dark), inset 1px 1px 0 var(--light);
+  font: 11px/21px 'RAGE', monospace;
+  text-align: center;
+  color: var(--white);
+}
+.btn:active {
+  box-shadow: inset -1px -1px 0 var(--light), inset 1px 1px 0 var(--dark);
+  line-height: 23px;
+}
+.btn:focus-visible {
+  outline: 1px dotted #fff;
+  outline-offset: -4px;
+}
+.btn[aria-disabled='true'] {
+  color: var(--dim);
+}
+
+/* ------------------------------------------------------------ preview, events */
+
+.preview {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 190px;
+  height: 133px;
+  display: grid;
+  place-items: center;
+}
+.preview img {
+  max-width: 190px;
+  max-height: 133px;
+  image-rendering: pixelated;
+}
+.events {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  width: 384px;
+  height: 135px;
+  overflow: hidden;
+  font: 11px/15px 'RAGE', monospace;
+  text-shadow: 1px 0 #000, 1px 1px #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.events div {
+  white-space: nowrap;
+  overflow: hidden;
+  flex: none;
+}
+.events .bad {
+  color: #ff8080;
+}
+
+/* ------------------------------------------------------------ the game */
+
+.game {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #000;
+}
+.game canvas {
   width: 100%;
   height: 100%;
-  max-width: 100%;
-  max-height: 100%;
-  aspect-ratio: 4 / 3;
   object-fit: contain;
   image-rendering: pixelated;
   outline: none;
-}
-.empty {
-  max-width: 360px;
-  padding: 20px;
-  color: var(--dim);
-  font-size: 13px;
-  line-height: 1.7;
-  text-align: center;
-}
-.empty b {
-  display: block;
-  margin-bottom: 8px;
-  color: #fff;
-  font: 20px/1.2 var(--display);
-  letter-spacing: 0.5px;
-}
-.empty kbd {
-  padding: 0 5px;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  color: var(--text);
-  font: 11px var(--display);
-}
-.status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 2px;
-  color: var(--dim);
-  font: 12px/1 var(--display);
-  letter-spacing: 0.5px;
-  white-space: nowrap;
-}
-.status .now {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.status .now:not(:empty)::before {
-  content: '▶ ';
-}
-.state:not(:empty)::before {
-  content: '●';
-  margin-right: 6px;
-}
-.state.ok {
-  color: var(--ok);
-}
-.state.warn {
-  color: var(--warn);
-}
-.state.bad {
-  color: var(--bad);
 }
