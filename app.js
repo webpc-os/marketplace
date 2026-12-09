@@ -397,7 +397,8 @@
 
   async function play(i = pick) {
     const g = games[i];
-    if (!g || playing === g) return;
+    if (!g) return event(t('events.selectFirst'));
+    if (playing === g) return;
     await stop();
     choose(i, true);
     playing = g;

@@ -16,7 +16,7 @@ random.seed(1998)
 
 def tick(at_ms, freq, gain, decay_ms, samples):
     """Noise through a two-pole resonator at `freq`, struck at `at_ms`, dying in `decay_ms`."""
-    r = math.exp(-2 * math.pi * 1800 / RATE)  # bandwidth about 1.8 kHz
+    r = math.exp(-2 * math.pi * 1500 / RATE)  # bandwidth about 1.5 kHz
     c = 2 * r * math.cos(2 * math.pi * freq / RATE)
     y1 = y2 = 0.0
     start = int(at_ms * RATE / 1000)
@@ -30,10 +30,18 @@ def tick(at_ms, freq, gain, decay_ms, samples):
 
 
 samples = [0.0] * int(0.060 * RATE)
-tick(0, 4600, 0.30, 1.6, samples)
-tick(0, 4400, 0.035, 22, samples)  # the faint rattle that carries on between the ticks
-tick(29, 3400, 0.22, 2.4, samples)
-tick(29, 4100, 0.03, 18, samples)
+tick(0, 2900, 0.30, 1.6, samples)
+tick(0, 2600, 0.035, 22, samples)  # the faint rattle that carries on between the ticks
+tick(29, 2700, 0.22, 2.4, samples)
+tick(29, 3000, 0.03, 18, samples)
+# No low end, as NeoRAGEx's: a one-pole high-pass at about 1.3 kHz, run twice.
+for _ in range(2):
+    a = math.exp(-2 * math.pi * 1300 / RATE)
+    prev_x = prev_y = 0.0
+    for i, x in enumerate(samples):
+        y = a * (prev_y + x - prev_x)
+        prev_x, prev_y = x, y
+        samples[i] = y
 peak = max(abs(s) for s in samples)
 scale = 0.21 / peak  # as loud as NeoRAGEx's (its peak about 0.21 of full scale)
 fade = int(0.003 * RATE)

@@ -98,7 +98,8 @@
     "nextGame": "* It applies from the next game.",
     "background": "Background: {name}",
     "backgroundFailed": "The background did not change: {error}",
-    "themeBackground": "Background: the theme's"
+    "themeBackground": "Background: the theme's",
+    "selectFirst": "Select a game first!"
   },
   "dialogs": {
     "addRoms": "Add roms",
