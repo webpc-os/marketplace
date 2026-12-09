@@ -663,8 +663,8 @@
   };
 
   const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? '' });
-  /** NeoRAGEx's click, heard only when a choice of a menu is picked (sfx/click.wav, our own
-   * double tick drawn by sfx/make-click.py); not with Sound off. */
+  /** NeoRAGEx's click, heard only when a choice of a menu is picked (sfx/click.wav); not with
+   * Sound off. */
   const CLICK = new Audio('sfx/click.wav');
   CLICK.preload = 'auto';
   const click = () => {

@@ -32,7 +32,7 @@ as the trace passes it), the panels darkening the picture behind them, its blue 
 scroll bar. Esc during a game brings it back.
 
 Picking a choice of a menu clicks, as NeoRAGEx's does (only there: not its arrows, list or
-buttons); `sfx/click.wav` is our own double tick drawn by `sfx/make-click.py` to its measure.
+buttons): `sfx/click.wav`.
 
 Its letters are our own pixel fonts in `fonts/`: RAGE (11 px cells: the list, titles,
 buttons) and RAGE Tall (19 px: the options), built from the drawings in `fonts/src/` by
