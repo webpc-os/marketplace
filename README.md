@@ -11,8 +11,16 @@ ships in `core/`, so it works offline.
   takes one any time).
 - Saved games: `saves/<set>.state` (F2 saves, F4 loads).
 
-- Import copies zips you pick into `roms/`; Options > Background puts a picture of yours
-  behind the frontend (copied into `theme/`).
+- Import looks for the ROMs again, as NeoRAGEx's does; Directories > Add roms copies zips you
+  pick into `roms/`; Misc > Pick background puts a picture of yours behind the frontend
+  (copied into `theme/`).
+- Options, as NeoRAGEx's pages: Controls (keyboard setup for both players, hotkeys),
+  Directories, Video (interpolation, scanlines, aspect), Audio (volume, sound), Machine
+  (system: arcade, console or UniBIOS) and Misc (language, background). Each is a real
+  setting, kept in the app's storage and given to RetroArch and the core when a game starts.
+- Words: `langs/en.json` (complete) and `langs/es.json`; a missing word falls back to
+  English. The language is the person's choice (Misc), else the desktop's, else the
+  browser's.
 
 ROMs and BIOS are not included: they belong to their owners.
 
