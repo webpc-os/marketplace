@@ -12,11 +12,12 @@ ships in `core/`, so it works offline.
 - Saved games: `saves/<set>.state` (F2 saves, F4 loads).
 
 - Import looks for the ROMs again, as NeoRAGEx's does; Directories > Add roms copies zips you
-  pick into `roms/`; Misc > Pick background puts a picture of yours behind the frontend
-  (copied into `theme/`).
+  pick into `roms/`; the frontend's background is `skin.png` in its folder (black
+  without one); Misc > Pick background makes a picture of yours that `skin.png`, No background
+  takes it off.
 - Options, as NeoRAGEx's pages: Controls (keyboard setup for both players, hotkeys),
   Directories, Video (interpolation, scanlines, aspect), Audio (volume, sound), Machine
-  (system: arcade, console or UniBIOS) and Misc (language, background). Each is a real
+  (system: arcade, console or UniBIOS) and Misc (language, the skin). Each is a real
   setting, kept in the app's storage and given to RetroArch and the core when a game starts.
 - Words: `langs/en.json` (complete) and `langs/es.json`; a missing word falls back to
   English. The language is the person's choice (Misc), else the desktop's, else the
@@ -34,9 +35,10 @@ scroll bar. Esc during a game brings it back.
 Picking a choice of a menu clicks, as NeoRAGEx's does (only there: not its arrows, list or
 buttons): `sfx/click.wav`.
 
-Its letters are our own pixel fonts in `fonts/`: RAGE (11 px cells: the list, titles,
-buttons) and RAGE Tall (19 px: the options), built from the drawings in `fonts/src/` by
-`fonts/build.py` (fontTools). The letters NeoRAGEx shows were copied from it; the rest
+Its letters are our own pixel fonts in `type/` (not `fonts/`: on an app's address the desktop
+answers that path with its own fonts): RAGE (11 px cells: the list, titles,
+buttons) and RAGE Tall (19 px: the options), built from the drawings in `type/src/` by
+`type/build.py` (fontTools). The letters NeoRAGEx shows were copied from it; the rest
 (accents, ñ, signs, the tall lowercase) were drawn in the same style.
 
 ## Third parties

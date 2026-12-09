@@ -50,7 +50,7 @@
     "start": "START",
     "player": "PL{n}",
     "pickBackground": "PICK BACKGROUND...",
-    "themeBackground": "THEME BACKGROUND"
+    "noBackground": "NO BACKGROUND"
   },
   "values": {
     "yes": "YES",
@@ -98,8 +98,8 @@
     "nextGame": "* It applies from the next game.",
     "background": "Background: {name}",
     "backgroundFailed": "The background did not change: {error}",
-    "themeBackground": "Background: the theme's",
-    "selectFirst": "Select a game first!"
+    "selectFirst": "Select a game first!",
+    "noBackground": "Background: none"
   },
   "dialogs": {
     "addRoms": "Add roms",

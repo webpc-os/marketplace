@@ -167,7 +167,7 @@
   };
   const listed = async (dir) => {
     try {
-      return (await sdk.appFiles.list(dir)).items;
+      return (await sdk.appFiles.list(dir || undefined)).items;
     } catch {
       return [];
     }
@@ -231,8 +231,11 @@
       if (done) return;
       done = true;
       stage.classList.add('shown');
+      // Drawn whole, no longer dashed: a dash ends square at the corner it started from, and
+      // left that bottom-left corner bitten.
       for (const path of $('frames').querySelectorAll('path')) {
         path.style.animation = 'none';
+        path.style.strokeDasharray = 'none';
         path.style.strokeDashoffset = '0';
       }
       for (const title of document.querySelectorAll('.panel .title')) title.style.transition = 'none';
@@ -532,20 +535,23 @@
     if (copied) await scan();
   }
 
-  /** The person's own picture behind the frontend: copied into theme/ under a new name each time
-   * (the app's folder is written, never emptied) and remembered by name; none, the theme's. */
+  /** The picture behind the frontend: skin.png in the app's folder (App Files/Neo Arcade/skin.png),
+   * if there is one and it was not taken off; else black. NeoRAGEx's own is built into it. */
+  const SKIN = 'skin.png';
   async function loadBackground() {
     const bg = $('bg');
-    const name = await sdk.storage.get('background').catch(() => null);
-    if (!name) return bg.classList.remove('picture');
+    const off = (await sdk.storage.get('skin').catch(() => null)) === 'off';
+    const has = (await listed('')).some((it) => it.kind === 'file' && it.name.toLowerCase() === SKIN);
+    if (off || !has) return bg.classList.remove('picture');
     try {
-      const url = URL.createObjectURL(await read(`theme/${name}`));
+      const url = URL.createObjectURL(await read(SKIN, 'image/png'));
       bg.style.setProperty('--picture', `url("${url}")`);
       bg.classList.add('picture');
     } catch {
       bg.classList.remove('picture');
     }
   }
+  /** A picture the person picks, made skin.png (whatever it was, PNG from here on). */
   async function pickBackground() {
     const file = await sdk.dialog.openFile({ title: t('dialogs.background'), types: [{ label: t('dialogs.images'), extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'] }] });
     const one = Array.isArray(file) ? file[0] : file;
@@ -553,19 +559,22 @@
     try {
       const response = await fetch(await sdk.files.streamUrl(one.path));
       if (!response.ok) throw new Error(String(response.status));
-      const name = `background-${Date.now()}.${one.name.split('.').pop().toLowerCase()}`;
-      await sdk.appFiles.writeBytes(`theme/${name}`, await toBase64(await response.blob()));
-      await sdk.storage.set('background', name);
+      const picture = await createImageBitmap(await response.blob());
+      const canvas = Object.assign(document.createElement('canvas'), { width: picture.width, height: picture.height });
+      canvas.getContext('2d').drawImage(picture, 0, 0);
+      const png = await new Promise((done, fail) => canvas.toBlob((b) => (b ? done(b) : fail(new Error('PNG'))), 'image/png'));
+      await sdk.appFiles.writeBytes(SKIN, await toBase64(png));
+      await sdk.storage.remove('skin');
       await loadBackground();
       event(t('events.background', { name: one.name }));
     } catch (e) {
       event(t('events.backgroundFailed', { error: e.message }), true);
     }
   }
-  async function themeBackground() {
-    await sdk.storage.remove('background');
+  async function noBackground() {
+    await sdk.storage.set('skin', 'off');
     await loadBackground();
-    event(t('events.themeBackground'));
+    event(t('events.noBackground'));
   }
 
   // ------------------------------------------------------------ the options panel
@@ -654,7 +663,7 @@
           change: (step) => setLanguage(LANGUAGES[(LANGUAGES.indexOf(language) + step + LANGUAGES.length) % LANGUAGES.length]),
         },
         { label: t('rows.pickBackground'), action: pickBackground },
-        { label: t('rows.themeBackground'), action: themeBackground },
+        { label: t('rows.noBackground'), action: noBackground },
         { label: t('rows.compatible'), action: () => sdk.dialog.alert(t('dialogs.compatibleTitle'), t('dialogs.compatible')) },
         { label: t('rows.about'), action: () => sdk.dialog.alert(t('dialogs.aboutTitle'), t('dialogs.about')) },
       ],

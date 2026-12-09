@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Builds Neo Arcade's RAGE pixel fonts from their drawings (fonts/src/*.txt) into WOFF files.
+"""Builds Neo Arcade's RAGE pixel fonts from their drawings (type/src/*.txt) into WOFF files.
 
 Each drawing is a character on its own line, then its rows ('#' a pixel, '.' none). Both fonts are
 monospaced (8 px cells, as NeoRAGEx's), each glyph centred in its cell. A pixel is 100 font units and
 the em is the cell's height, so at a font-size equal to that height (11 px, 19 px) every pixel lands
 on a screen pixel: crisp at 1x, and sharp when scaled.
 Needs fontTools (pip install fonttools).
-Usage: fonts/build.py
+Usage: type/build.py
 """
 from pathlib import Path
 

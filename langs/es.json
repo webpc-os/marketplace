@@ -50,7 +50,7 @@
     "start": "START",
     "player": "J{n}",
     "pickBackground": "ELEGIR FONDO...",
-    "themeBackground": "FONDO DEL TEMA"
+    "noBackground": "QUITAR FONDO"
   },
   "values": {
     "yes": "SÍ",
@@ -98,8 +98,8 @@
     "nextGame": "* Se aplica desde el siguiente juego.",
     "background": "Fondo: {name}",
     "backgroundFailed": "No se cambió el fondo: {error}",
-    "themeBackground": "Fondo: el del tema",
-    "selectFirst": "¡Elige un juego primero!"
+    "selectFirst": "¡Elige un juego primero!",
+    "noBackground": "Fondo: ninguno"
   },
   "dialogs": {
     "addRoms": "Agregar roms",

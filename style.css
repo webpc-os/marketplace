@@ -1,15 +1,15 @@
 /* The RAGE theme: NeoRAGEx 5.2's frontend, measured from it pixel by pixel at 640 x 480.
    Its frames are a 10 px blue tube (five tones), its panels darken the picture behind them to
    half, its buttons and scroll bar are flat blue lit top-left, and its letters are its own pixel
-   fonts (fonts/, RAGE and RAGE Tall), crisp at 11 and 19 px. */
+   fonts (type/, RAGE and RAGE Tall; the desktop keeps fonts/ for its own), crisp at 11 and 19 px. */
 @font-face {
   font-family: 'RAGE';
-  src: url('fonts/rage.woff') format('woff');
+  src: url('type/rage.woff') format('woff');
   font-display: block;
 }
 @font-face {
   font-family: 'RAGE Tall';
-  src: url('fonts/rage-tall.woff') format('woff');
+  src: url('type/rage-tall.woff') format('woff');
   font-display: block;
 }
 :root {
@@ -64,7 +64,7 @@ button {
 .bg {
   position: absolute;
   inset: 0 0 16px 0;
-  background: radial-gradient(120% 90% at 70% 30%, #5a46e0 0%, #2a1c8c 38%, #120a4a 70%, #05031c 100%);
+  background: #000;
   background-size: cover;
   background-position: center;
 }
