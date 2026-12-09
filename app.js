@@ -213,8 +213,13 @@
         path.setAttribute('fill', 'none');
         path.setAttribute('stroke', `var(${color})`);
         path.setAttribute('stroke-width', String(width));
-        path.style.strokeDasharray = String(length);
-        path.style.strokeDashoffset = String(length);
+        // Square ends: the trace starts and ends at the bottom-left corner, and a square end
+        // fills that corner as the trace reaches it, as the joins fill the other three.
+        path.setAttribute('stroke-linecap', 'square');
+        // The dash starts a little before the path (where nothing is drawn), so its square end
+        // shows no dot at the corner before the trace begins.
+        path.style.strokeDasharray = `${length} ${length + 20}`;
+        path.style.strokeDashoffset = String(length + 10);
         svg.append(path);
       }
       const past = pw + ph + (pw - 15);
