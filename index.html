@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -19,8 +19,8 @@
       <div class="veil" style="left: 238px; top: 325px; width: 387px; height: 133px"></div>
 
       <section class="panel" id="gamelist" style="left: 5px; top: 5px; width: 210px; height: 300px">
-        <h2 class="title" id="listTitle">JUEGOS (0/0)</h2>
-        <ul class="list late" id="games" role="listbox" tabindex="0" aria-label="Juegos"></ul>
+        <h2 class="title" id="listTitle"></h2>
+        <ul class="list late" id="games" role="listbox" tabindex="0"></ul>
         <div class="scroll late" id="scroll" aria-hidden="true">
           <div class="arrow up" data-step="-1"></div>
           <div class="track" id="track"><div class="thumb" id="thumb"></div></div>
@@ -29,25 +29,25 @@
       </section>
 
       <section class="panel" style="left: 228px; top: 5px; width: 407px; height: 278px">
-        <h2 class="title">OPCIONES</h2>
-        <nav class="menu late" id="menu" aria-label="Opciones"></nav>
+        <h2 class="title" id="optionsTitle"></h2>
+        <nav class="menu late" id="menu"></nav>
       </section>
 
-      <button class="btn late" id="launch" style="left: 254px; top: 290px">JUGAR</button>
-      <button class="btn late" id="import" style="left: 392px; top: 290px">IMPORTAR</button>
-      <button class="btn late" id="exit" style="left: 530px; top: 290px">SALIR</button>
+      <button class="btn late" id="launch" style="left: 254px; top: 290px"></button>
+      <button class="btn late" id="import" style="left: 392px; top: 290px"></button>
+      <button class="btn late" id="exit" style="left: 530px; top: 290px"></button>
 
       <section class="panel" style="left: 5px; top: 315px; width: 210px; height: 153px">
-        <h2 class="title">VISTA PREVIA</h2>
+        <h2 class="title" id="previewTitle"></h2>
         <div class="preview late" id="preview"><img id="snap" alt="" hidden /></div>
       </section>
 
       <section class="panel" style="left: 228px; top: 315px; width: 407px; height: 153px">
-        <h2 class="title">EVENTOS</h2>
+        <h2 class="title" id="eventsTitle"></h2>
         <div class="events late" id="events" role="log" aria-live="polite"></div>
       </section>
 
-      <footer class="footer"><span>WebPC</span><span id="version">ver.0.4.0</span><span>FinalBurn Neo</span></footer>
+      <footer class="footer"><span id="footLeft"></span><span>ver.0.4.0</span><span id="footRight"></span></footer>
       <svg class="frames" id="frames" viewBox="0 0 640 480" aria-hidden="true"></svg>
     </div>
     <!-- The game, over the whole window while it plays. -->

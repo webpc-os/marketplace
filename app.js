@@ -1,10 +1,10 @@
 // Neo Arcade: the zips in its own folder (App Files/Neo Arcade/roms, where the person drops
-// them or Import copies them), played by FinalBurn Neo (Nostalgist runs RetroArch's FBNeo
-// core, served from this app's folder: it works offline). The frontend is the RAGE theme
-// (NeoRAGEx's): the game list, the options, a preview of the chosen game (snaps/<set>.png,
-// taken after a while of play) and the events. A game plays over the whole window; Esc
-// brings the frontend back. Saved games go to saves/. Neo Geo games need neogeo.zip, the
-// BIOS, in roms/ too.
+// them or Directories > Add roms copies them), played by FinalBurn Neo (Nostalgist runs
+// RetroArch's FBNeo core, served from this app's folder: it works offline). The frontend is
+// the RAGE theme, NeoRAGEx's: the game list, the options (pages as NeoRAGEx's: controls,
+// directories, video, audio, machine, misc, each setting a real one), a preview of the chosen
+// game (snaps/<set>.png) and the events. A game plays over the whole window; Esc brings the
+// frontend back. Words come from langs/<code>.json (English complete, others fall back to it).
 (() => {
   const $ = (id) => document.getElementById(id);
   const sdk = window.webpc;
@@ -17,6 +17,7 @@
   const THUMB = 26; // the scroll bar's thumb, fixed as NeoRAGEx's
   const TRACE_MS = 2000; // the frames' trace
   const SHOWN_MS = 2350; // the panels' contents, a moment after the frames close
+  const LANGUAGES = ['en', 'es'];
 
   let where = ''; // the app's folder, to say where the ROMs go
   let games = []; // { set, file, path, title, year, maker, known, snap }
@@ -27,6 +28,126 @@
   let playing = null; // the game it plays
   let paused = false;
   let started = 0;
+  let page = 'main'; // the options panel's page
+
+  // ------------------------------------------------------------ words
+
+  let en = {};
+  let words = {};
+  let language = 'en';
+  /** A word by its path ('events.found'), its placeholders filled ({n}). */
+  const t = (path, fill = {}) => {
+    const [section, key] = path.split('.');
+    const text = words[section]?.[key] ?? en[section]?.[key] ?? path;
+    return text.replace(/\{(\w+)\}/g, (_, k) => (k in fill ? String(fill[k]) : `{${k}}`));
+  };
+  const load = async (code) => (await fetch(`langs/${code}.json`)).json();
+  /** English under the chosen language, section by section. */
+  async function setLanguage(code, remember = true) {
+    if (!LANGUAGES.includes(code)) code = 'en';
+    const chosen = code === 'en' ? en : await load(code);
+    words = {};
+    for (const section of Object.keys(en)) words[section] = { ...en[section], ...(chosen[section] ?? {}) };
+    language = code;
+    document.documentElement.lang = code;
+    if (remember) await sdk.storage.set('language', code).catch(() => {});
+    paint();
+  }
+  /** The person's choice, else the desktop's language, else the browser's, else English. */
+  async function initLanguage() {
+    en = await load('en');
+    words = en;
+    const saved = await sdk.storage.get('language').catch(() => null);
+    const wanted = [saved, document.documentElement.lang, ...(navigator.languages ?? [])].filter(Boolean).map((l) => String(l).toLowerCase().slice(0, 2));
+    await setLanguage(wanted.find((l) => LANGUAGES.includes(l)) ?? 'en', false);
+  }
+  /** Every word on the stage, again (after a language change). */
+  function paint() {
+    $('optionsTitle').textContent = t('panels.options');
+    $('previewTitle').textContent = t('panels.preview');
+    $('eventsTitle').textContent = t('panels.events');
+    $('launch').textContent = t('buttons.launch');
+    $('import').textContent = t('buttons.import');
+    $('exit').textContent = t('buttons.exit');
+    $('footLeft').textContent = t('footer.left');
+    $('footRight').textContent = t('footer.right');
+    listTitle();
+    if (!games.length) render();
+    show(page);
+  }
+
+  // ------------------------------------------------------------ settings
+
+  const KEYS = ['up', 'down', 'left', 'right', 'a', 'b', 'c', 'd', 'coin', 'start'];
+  const DEFAULTS = {
+    smooth: false,
+    scanlines: false,
+    aspect: '4:3',
+    volume: 8, // of 10, as NeoRAGEx's 80
+    sound: true,
+    system: 'MVS',
+    keys: {
+      p1: { up: 'up', down: 'down', left: 'left', right: 'right', a: 'z', b: 'x', c: 'a', d: 's', coin: 'rshift', start: 'enter' },
+      p2: { up: 'keypad8', down: 'keypad2', left: 'keypad4', right: 'keypad6', a: 'b', b: 'n', c: 'm', d: 'comma', coin: 'num3', start: 'num1' },
+    },
+  };
+  let settings = structuredClone(DEFAULTS);
+  async function loadSettings() {
+    const saved = await sdk.storage.get('settings').catch(() => null);
+    if (saved && typeof saved === 'object') {
+      settings = { ...structuredClone(DEFAULTS), ...saved, keys: { p1: { ...DEFAULTS.keys.p1, ...saved.keys?.p1 }, p2: { ...DEFAULTS.keys.p2, ...saved.keys?.p2 } } };
+    }
+    applyView();
+  }
+  const saveSettings = () => sdk.storage.set('settings', settings).catch(() => {});
+  /** What shows on the game at once: its proportion and scanlines. */
+  function applyView() {
+    $('game').classList.toggle('fill', settings.aspect === 'fill');
+    $('game').classList.toggle('scanlines', settings.scanlines);
+  }
+
+  /** RetroArch's names for keys, from the browser's codes. */
+  const RETRO = (code) => {
+    if (/^Key[A-Z]$/.test(code)) return code.slice(3).toLowerCase();
+    if (/^Digit\d$/.test(code)) return `num${code.slice(5)}`;
+    if (/^Numpad\d$/.test(code)) return `keypad${code.slice(6)}`;
+    if (/^F\d{1,2}$/.test(code)) return code.toLowerCase();
+    return (
+      {
+        ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', Enter: 'enter', NumpadEnter: 'kp_enter', ShiftLeft: 'shift', ShiftRight: 'rshift',
+        ControlLeft: 'ctrl', ControlRight: 'rctrl', AltLeft: 'alt', AltRight: 'ralt', Space: 'space', Tab: 'tab', Backspace: 'backspace', Comma: 'comma',
+        Period: 'period', Slash: 'slash', Semicolon: 'semicolon', Quote: 'quote', Minus: 'minus', Equal: 'equals', BracketLeft: 'leftbracket',
+        BracketRight: 'rightbracket', Backslash: 'backslash', NumpadAdd: 'add', NumpadSubtract: 'subtract', NumpadMultiply: 'multiply',
+        NumpadDivide: 'divide', NumpadDecimal: 'kp_period',
+      }[code] ?? null
+    );
+  };
+  /** A RetroArch key name as the setup shows it (NeoRAGEx writes them in capitals). */
+  const keyName = (retro) => {
+    if (/^keypad\d$/.test(retro)) return `NUMPAD${retro.slice(6)}`;
+    if (/^num\d$/.test(retro)) return retro.slice(3);
+    return (
+      {
+        rshift: 'RSHIFT', shift: 'SHIFT', rctrl: 'RCTRL', ralt: 'RALT', comma: ',', period: '.', slash: '/', semicolon: ';', quote: "'", minus: '-', equals: '=',
+        leftbracket: '[', rightbracket: ']', backslash: '\\', kp_enter: 'NUMPAD ENTER', kp_period: 'NUMPAD .', add: 'NUMPAD +', subtract: 'NUMPAD -',
+        multiply: 'NUMPAD *', divide: 'NUMPAD /',
+      }[retro] ?? retro.toUpperCase()
+    );
+  };
+
+  /** The settings as RetroArch's (Neo Geo's buttons A B C D are the RetroPad's B A Y X). */
+  function retroarch() {
+    const config = {
+      input_exit_emulator: 'nul',
+      input_menu_toggle: 'nul',
+      video_smooth: settings.smooth,
+      audio_mute_enable: !settings.sound,
+      audio_volume: settings.volume <= 0 ? -80 : Math.round(20 * Math.log10(settings.volume / 10) * 10) / 10,
+    };
+    const pad = { up: 'up', down: 'down', left: 'left', right: 'right', a: 'b', b: 'a', c: 'y', d: 'x', coin: 'select', start: 'start' };
+    for (const [player, n] of [['p1', 1], ['p2', 2]]) for (const k of KEYS) config[`input_player${n}_${pad[k]}`] = settings.keys[player][k];
+    return config;
+  }
 
   // ------------------------------------------------------------ bytes
 
@@ -51,6 +172,8 @@
       return [];
     }
   };
+  /** The hourglass, while it searches or loads (as NeoRAGEx shows it). */
+  const busy = (on) => $('stage').classList.toggle('busy', on);
 
   // ------------------------------------------------------------ the stage
 
@@ -134,7 +257,10 @@
 
   const setOf = (file) => file.replace(/\.zip$/i, '').toLowerCase();
 
+  /** Looks for the ROMs again, saying so as NeoRAGEx's Import does. */
   async function scan() {
+    busy(true);
+    event(t('events.searching'));
     const items = await listed(ROMS);
     const snaps = new Map();
     for (const it of await listed('snaps')) if (/\.png$/i.test(it.name)) snaps.set(it.name.slice(0, -4).toLowerCase(), `snaps/${it.name}`);
@@ -151,8 +277,10 @@
     pick = games.length ? Math.max(0, games.findIndex((g) => g.set === was)) : -1;
     top = 0;
     render();
-    event(`${games.length} ${games.length === 1 ? 'juego' : 'juegos'} en ${shortWhere()}`);
-    event(hasBios ? 'BIOS: neogeo.zip encontrado' : 'BIOS: falta neogeo.zip (los juegos de Neo Geo lo necesitan)', !hasBios);
+    busy(false);
+    event(t('events.found', { n: games.length }));
+    if (!games.length) event(t('events.noRoms', { path: shortWhere() }));
+    event(hasBios ? t('events.biosFound') : t('events.biosMissing'), !hasBios);
     if (pick >= 0) choose(pick, true);
     else preview();
   }
@@ -161,7 +289,7 @@
     const list = $('games');
     list.replaceChildren();
     if (!games.length) {
-      list.append(Object.assign(document.createElement('li'), { className: 'note', textContent: `Copia tus ROMs (zip) y neogeo.zip a ${shortWhere()}, o usa IMPORTAR.` }));
+      list.append(Object.assign(document.createElement('li'), { className: 'note', textContent: t('events.noRoms', { path: shortWhere() }) }));
     } else {
       games.forEach((g, i) => {
         const li = document.createElement('li');
@@ -174,9 +302,9 @@
       });
     }
     scrollTo(top);
-    title();
+    listTitle();
   }
-  const title = () => ($('listTitle').textContent = `JUEGOS (${pick + 1}/${games.length})`);
+  const listTitle = () => ($('listTitle').textContent = t('panels.games', { found: games.length, known: Object.keys(GAMES).length }));
 
   function choose(i, quiet = false) {
     if (i < 0 || i >= games.length) return;
@@ -185,7 +313,6 @@
     for (const [k, li] of [...$('games').children].entries()) li.setAttribute('aria-selected', String(k === i));
     if (i < top) scrollTo(i);
     else if (i >= top + ROWS) scrollTo(i - ROWS + 1);
-    title();
     preview();
     if (!quiet) about(games[i]);
   }
@@ -193,8 +320,8 @@
   function about(g) {
     const needsBios = g.known && !window.NEO_NOT_NEOGEO.has(g.set) && !hasBios;
     event([g.title, g.year, g.maker].filter(Boolean).join(', '));
-    if (needsBios) event('Este juego necesita neogeo.zip', true);
-    else if (!g.known) event('Sin verificar: puede que FinalBurn Neo no lo conozca');
+    if (needsBios) event(t('events.needsBios'), true);
+    else if (!g.known) event(t('events.unverified'));
   }
 
   const thumbs = new Map(); // snap path → object URL
@@ -275,7 +402,8 @@
     choose(i, true);
     playing = g;
     paused = false;
-    event(`Cargando ${g.title}...`);
+    busy(true);
+    event(t('events.loading', { game: g.title }));
     try {
       const [rom, bios] = await Promise.all([read(g.path), hasBios ? read(`${ROMS}/${BIOS}`) : null]);
       if (playing !== g) return;
@@ -290,19 +418,22 @@
         bios: bios ? [{ fileName: BIOS, fileContent: bios }] : [],
         resolveCoreJs: () => new URL('core/fbneo_libretro.js', location.href).href,
         resolveCoreWasm: () => new URL('core/fbneo_libretro.wasm', location.href).href,
-        retroarchConfig: { input_exit_emulator: 'nul', input_menu_toggle: 'nul', video_smooth: false },
+        retroarchConfig: retroarch(),
+        retroarchCoreConfig: { 'fbneo-neogeo-mode': settings.system },
       });
       if (playing !== g) return stop();
       game.style.visibility = '';
+      busy(false);
       $('canvas').focus();
       started = performance.now();
-      event(`Jugando ${g.title} (Esc: volver al menú)`);
+      event(t('events.playing', { game: g.title }));
     } catch (e) {
       emu = null;
       playing = null;
+      busy(false);
       $('game').hidden = true;
       $('game').style.visibility = '';
-      event(`No arrancó: ${e.message}`, true);
+      event(t('events.failed', { error: e.message }), true);
     }
   }
 
@@ -312,6 +443,7 @@
     emu = null;
     playing = null;
     paused = false;
+    busy(false);
     try {
       was?.exit({ removeCanvas: false });
     } catch {}
@@ -323,7 +455,7 @@
     if (!emu) return;
     paused = !paused;
     paused ? emu.pause() : emu.resume();
-    event(paused ? 'En pausa (F3 para seguir)' : 'Jugando');
+    event(paused ? t('events.paused') : t('events.resumed'));
   }
 
   /** A picture of the game now, kept beside its zip: its preview from then on. */
@@ -337,7 +469,7 @@
       g.snap = path;
       preview();
     } catch (e) {
-      event(`No se guardó la captura: ${e.message}`, true);
+      event(t('events.shotFailed', { error: e.message }), true);
     }
   }
   async function saveState() {
@@ -345,18 +477,18 @@
     try {
       const { state } = await emu.saveState();
       await sdk.appFiles.writeBytes(`saves/${playing.set}.state`, await toBase64(state));
-      event(`Partida guardada: ${playing.title}`);
+      event(t('events.saved', { game: playing.title }));
     } catch (e) {
-      event(`No se guardó la partida: ${e.message}`, true);
+      event(t('events.saveFailed', { error: e.message }), true);
     }
   }
   async function loadState() {
     if (!emu || !playing) return;
     try {
       await emu.loadState(await read(`saves/${playing.set}.state`));
-      event(`Partida cargada: ${playing.title}`);
+      event(t('events.loaded', { game: playing.title }));
     } catch {
-      event('No hay partida guardada de este juego.', true);
+      event(t('events.noSave'), true);
     }
   }
   // A picture for a game that has none, once it has played a while.
@@ -366,51 +498,38 @@
 
   const fullscreen = () =>
     Promise.resolve(document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()).catch((e) =>
-      event(`Pantalla completa no disponible: ${e.message}`, true),
+      event(t('events.fullscreenFailed', { error: e.message }), true),
     );
 
-  // ------------------------------------------------------------ importing, the folder
+  // ------------------------------------------------------------ the folder, the background
 
-  /** Where the ROMs go, as the person sees it in Files: App Files/Neo Arcade/roms. */
-  const shortWhere = () => {
+  /** A folder of the app's as the person sees it in Files: App Files/Neo Arcade/<name>. */
+  const folderOf = (name) => {
     const at = where.indexOf('/App Files/');
-    return `${at >= 0 ? where.slice(at + 1) : where || 'App Files/Neo Arcade'}/${ROMS}`;
+    return `${at >= 0 ? where.slice(at + 1) : where || 'App Files/Neo Arcade'}/${name}`;
   };
-  /** Copies the zips the person picks into roms/. */
-  async function importRoms() {
-    const picked = await sdk.dialog.openFile({ title: 'Importar ROMs', types: [{ label: 'ROMs (zip)', extensions: ['zip'] }], multiple: true });
+  const shortWhere = () => folderOf(ROMS);
+  /** Copies the zips the person picks into roms/, then looks for the ROMs again. */
+  async function addRoms() {
+    const picked = await sdk.dialog.openFile({ title: t('dialogs.addRoms'), types: [{ label: t('dialogs.romsType'), extensions: ['zip'] }], multiple: true });
     const files = Array.isArray(picked) ? picked : picked ? [picked] : [];
     if (!files.length) return;
     let copied = 0;
+    busy(true);
     for (const file of files) {
       try {
-        event(`Importando ${file.name}...`);
+        event(t('events.adding', { name: file.name }));
         const response = await fetch(await sdk.files.streamUrl(file.path));
         if (!response.ok) throw new Error(String(response.status));
         await sdk.appFiles.writeBytes(`${ROMS}/${file.name}`, await toBase64(await response.blob()));
         copied++;
       } catch (e) {
-        event(`No se importó ${file.name}: ${e.message}`, true);
+        event(t('events.addFailed', { name: file.name, error: e.message }), true);
       }
     }
+    busy(false);
     if (copied) await scan();
   }
-  async function directories() {
-    const choice = await sdk.dialog.message({
-      title: 'Directorios',
-      text: `Las ROMs (zip) y el BIOS neogeo.zip van en:\n${shortWhere()}\n\nLas capturas en snaps/ y las partidas guardadas en saves/, en la misma carpeta de la app.`,
-      icon: 'info',
-      buttons: [
-        { label: 'Abrir carpeta', value: 'open', default: true },
-        { label: 'Volver a leer', value: 'scan' },
-        { label: 'Cerrar', value: null, cancel: true },
-      ],
-    });
-    if (choice === 'open') sdk.appFiles.open(ROMS).catch((e) => event(`No se abrió la carpeta: ${e.message}`, true));
-    if (choice === 'scan') scan();
-  }
-
-  // ------------------------------------------------------------ the background
 
   /** The person's own picture behind the frontend: copied into theme/ under a new name each time
    * (the app's folder is written, never emptied) and remembered by name; none, the theme's. */
@@ -426,57 +545,248 @@
       bg.classList.remove('picture');
     }
   }
-  async function background() {
-    const choice = await sdk.dialog.message({
-      title: 'Fondo',
-      text: 'Elige una imagen para el fondo del menú, o vuelve al fondo de Neo Arcade.',
-      icon: 'question',
-      buttons: [
-        { label: 'Elegir imagen...', value: 'pick', default: true },
-        { label: 'Fondo de Neo Arcade', value: 'theme' },
-        { label: 'Cancelar', value: null, cancel: true },
-      ],
-    });
-    if (choice === 'pick') {
-      const file = await sdk.dialog.openFile({ title: 'Fondo', types: [{ label: 'Imágenes', extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'] }] });
-      const one = Array.isArray(file) ? file[0] : file;
-      if (!one) return;
-      try {
-        const response = await fetch(await sdk.files.streamUrl(one.path));
-        if (!response.ok) throw new Error(String(response.status));
-        const name = `background-${Date.now()}.${one.name.split('.').pop().toLowerCase()}`;
-        await sdk.appFiles.writeBytes(`theme/${name}`, await toBase64(await response.blob()));
-        await sdk.storage.set('background', name);
-        await loadBackground();
-        event(`Fondo: ${one.name}`);
-      } catch (e) {
-        event(`No se cambió el fondo: ${e.message}`, true);
-      }
-    } else if (choice === 'theme') {
-      await sdk.storage.remove('background');
+  async function pickBackground() {
+    const file = await sdk.dialog.openFile({ title: t('dialogs.background'), types: [{ label: t('dialogs.images'), extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'] }] });
+    const one = Array.isArray(file) ? file[0] : file;
+    if (!one) return;
+    try {
+      const response = await fetch(await sdk.files.streamUrl(one.path));
+      if (!response.ok) throw new Error(String(response.status));
+      const name = `background-${Date.now()}.${one.name.split('.').pop().toLowerCase()}`;
+      await sdk.appFiles.writeBytes(`theme/${name}`, await toBase64(await response.blob()));
+      await sdk.storage.set('background', name);
       await loadBackground();
-      event('Fondo: el de Neo Arcade');
+      event(t('events.background', { name: one.name }));
+    } catch (e) {
+      event(t('events.backgroundFailed', { error: e.message }), true);
     }
   }
-
-  // ------------------------------------------------------------ the options
-
-  const info = (title, text) => sdk.dialog.alert(title, text);
-  const OPTIONS = [
-    ['Controles', () => info('Controles', 'Mover: flechas\nBotones A B C D: Z X A S\nStart: Enter\nMoneda: Shift derecho\n\nJugando: Esc vuelve al menú, F2 guarda la partida, F4 la carga, F3 pausa, F12 toma una captura, F11 pantalla completa.\n\nUn control (gamepad) conectado funciona solo.')],
-    ['Directorios', directories],
-    ['Pantalla completa', fullscreen],
-    ['Fondo', background],
-    ['ROMs compatibles', () => info('ROMs compatibles', 'Sets de FinalBurn Neo (versión de noviembre de 2025): cada juego un zip con su nombre de set (mslug.zip, kof98.zip). Lo más sencillo es un set "non-merged": cada zip trae todo lo suyo. En un set "split", un clon necesita el zip de su juego padre en la misma carpeta.\n\nNeo Geo: neogeo.zip del mismo set, junto a los juegos. Sets recientes de MAME suelen servir para Neo Geo; si uno no arranca, es que su zip no es el que FinalBurn Neo espera.')],
-    ['Acerca de', () => info('Neo Arcade', 'Juegos de Neo Geo y maquinitas con tus propias ROMs.\n\nEmulación: FinalBurn Neo (libretro), licencia no comercial; corre con Nostalgist (MIT). Las ROMs y el BIOS no se incluyen: son de sus dueños.\n\nTema RAGE: el frontend de NeoRAGEx, con letras pixel art propias.')],
-  ];
-  for (const [label, action] of OPTIONS) {
-    const button = Object.assign(document.createElement('button'), { textContent: label });
-    button.addEventListener('click', action);
-    $('menu').append(button);
+  async function themeBackground() {
+    await sdk.storage.remove('background');
+    await loadBackground();
+    event(t('events.themeBackground'));
   }
+
+  // ------------------------------------------------------------ the options panel
+
+  /** Each page as NeoRAGEx draws them: the main menu; menus of pages (a title and choices);
+   * and pages of settings (a title, rows of a label and its value between ◄ ►, Back). Every
+   * setting is a real one: applied at once, or (`later`) from the next game. */
+  const changed = () => (saveSettings(), applyView(), show(page));
+  const cycle = (key, values) => (step) => {
+    const at = values.indexOf(settings[key]);
+    settings[key] = values[(at + step + values.length) % values.length];
+    changed();
+  };
+  const yesNo = (key) => ({ value: () => t(settings[key] ? 'values.yes' : 'values.no'), change: () => ((settings[key] = !settings[key]), changed()) });
+  const PAGES = {
+    main: () => ({
+      choices: [
+        ['menu.controls', () => show('controls')],
+        ['menu.directories', () => show('directories')],
+        ['menu.video', () => show('video')],
+        ['menu.audio', () => show('audio')],
+        ['menu.machine', () => show('machine')],
+        ['menu.misc', () => show('misc')],
+      ],
+    }),
+    controls: () => ({
+      title: 'menu.controls',
+      choices: [
+        ['menu.keyboard', () => show('keyboard')],
+        ['menu.hotkeys', () => show('hotkeys')],
+        ['menu.backToMain', () => show('main')],
+      ],
+    }),
+    keyboard: () => ({ title: 'menu.keyboard', keyboard: true, back: 'controls' }),
+    hotkeys: () => ({
+      title: 'menu.hotkeys',
+      rows: ['back', 'save', 'pause', 'load', 'rescan', 'fullscreen', 'shot'].map((k) => ({ label: t(`hotkeys.${k}`) })),
+      back: 'controls',
+    }),
+    directories: () => ({
+      title: 'menu.directories',
+      rows: [
+        { label: t('rows.romsPath'), text: shortWhere() },
+        { label: t('rows.snapsPath'), text: folderOf('snaps') },
+        { label: t('rows.savesPath'), text: folderOf('saves') },
+        { label: t('rows.openFolder'), action: () => sdk.appFiles.open(ROMS).catch((e) => event(t('events.folderFailed', { error: e.message }), true)) },
+        { label: t('rows.addRoms'), action: addRoms },
+      ],
+      back: 'main',
+    }),
+    video: () => ({
+      title: 'menu.video',
+      rows: [
+        { label: t('rows.smooth'), ...yesNo('smooth'), later: true },
+        { label: t('rows.scanlines'), ...yesNo('scanlines') },
+        { label: t('rows.aspect'), value: () => t(settings.aspect === 'fill' ? 'values.aspectFill' : 'values.aspect43'), change: cycle('aspect', ['4:3', 'fill']) },
+      ],
+      back: 'main',
+    }),
+    audio: () => ({
+      title: 'menu.audio',
+      rows: [
+        { label: t('rows.volume'), slider: 'volume', later: true },
+        { label: t('rows.sound'), ...yesNo('sound'), later: true },
+      ],
+      back: 'main',
+    }),
+    machine: () => ({
+      title: 'menu.machine',
+      rows: [
+        {
+          label: t('rows.system'),
+          value: () => t({ MVS: 'values.arcade', AES: 'values.console', UNIBIOS: 'values.unibios' }[settings.system]),
+          change: cycle('system', ['MVS', 'AES', 'UNIBIOS']),
+          later: true,
+        },
+      ],
+      back: 'main',
+    }),
+    misc: () => ({
+      title: 'menu.misc',
+      rows: [
+        {
+          label: t('rows.language'),
+          value: () => en.language?.[language] ?? language.toUpperCase(),
+          change: (step) => setLanguage(LANGUAGES[(LANGUAGES.indexOf(language) + step + LANGUAGES.length) % LANGUAGES.length]),
+        },
+        { label: t('rows.pickBackground'), action: pickBackground },
+        { label: t('rows.themeBackground'), action: themeBackground },
+        { label: t('rows.compatible'), action: () => sdk.dialog.alert(t('dialogs.compatibleTitle'), t('dialogs.compatible')) },
+        { label: t('rows.about'), action: () => sdk.dialog.alert(t('dialogs.aboutTitle'), t('dialogs.about')) },
+      ],
+      back: 'main',
+    }),
+  };
+
+  const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? '' });
+  /** A choice of a menu, at a line of the panel (the stage's y of its capitals). */
+  const choice = (label, action, y) => {
+    const b = el('button', 'choice', label);
+    b.style.top = `${y}px`;
+    b.addEventListener('click', action);
+    return b;
+  };
+  let waitingKey = null; // the key setup's cell waiting for a key
+
+  function show(id) {
+    page = id;
+    waitingKey = null;
+    const spec = PAGES[id]();
+    const menu = $('menu');
+    menu.replaceChildren();
+    menu.dataset.page = id;
+    if (spec.title) menu.append(el('div', 'page-title', t(spec.title)));
+    if (spec.choices) {
+      // The main menu starts at its top; a menu of pages under its title.
+      const first = spec.title ? 81 : 50;
+      spec.choices.forEach(([word, action], i) => menu.append(choice(t(word), action, first + i * 30)));
+    }
+    let backAt = 248;
+    if (spec.rows) {
+      const n = spec.rows.length;
+      const first = n >= 9 ? 64 : n >= 7 ? 84 : 104;
+      spec.rows.forEach((row, i) => menu.append(settingRow(row, first + i * 20)));
+      if (spec.rows.some((r) => r.later)) {
+        const note = el('div', 'row row-note', t('events.nextGame'));
+        note.style.top = `${first + n * 20 + 10}px`;
+        menu.append(note);
+      }
+      if (n === 8) backAt = 264;
+    }
+    if (spec.keyboard) keyboardPage(menu);
+    if (spec.back) menu.append(choice(t('menu.back'), () => show(spec.back), backAt));
+  }
+
+  /** A row of settings: its label, and its value between ◄ ► (a click on either changes it), a
+   * slider, a plain text, or a row that does something when clicked. */
+  function settingRow(row, y) {
+    const line = el('div', 'row');
+    line.style.top = `${y}px`;
+    if (row.action) {
+      const b = el('button', 'row-action', row.label);
+      b.addEventListener('click', row.action);
+      line.append(b);
+      return line;
+    }
+    line.append(el('span', 'row-label', row.later ? `${row.label} *` : row.label));
+    if (row.text !== undefined) line.append(el('span', 'row-text', row.text));
+    else if (row.slider) line.append(slider(row.slider));
+    else if (row.value) {
+      const value = el('span', 'row-value');
+      const left = el('button', 'arrow', '◄');
+      const right = el('button', 'arrow', '►');
+      left.addEventListener('click', () => row.change(-1));
+      right.addEventListener('click', () => row.change(1));
+      value.append(left, el('span', 'value', row.value()), right);
+      line.append(value);
+    }
+    return line;
+  }
+  /** NeoRAGEx's volume: MIN ◄ a line with its block ► MAX; a click on the line puts it there. */
+  function slider(key) {
+    const wrap = el('span', 'slider');
+    const set = (v) => {
+      settings[key] = Math.max(0, Math.min(10, v));
+      changed();
+    };
+    const left = el('button', 'arrow', '◄');
+    const right = el('button', 'arrow', '►');
+    left.addEventListener('click', () => set(settings[key] - 1));
+    right.addEventListener('click', () => set(settings[key] + 1));
+    const line = el('span', 'slider-line');
+    const knob = el('span', 'slider-knob');
+    knob.style.left = `${Math.round((settings[key] / 10) * 81)}px`;
+    line.append(knob);
+    line.addEventListener('click', (e) => set(Math.round((e.offsetX / line.clientWidth) * 10)));
+    wrap.append(el('span', 'slider-end', t('values.min')), left, line, right, el('span', 'slider-end', t('values.max')));
+    return wrap;
+  }
+  /** NeoRAGEx's keyboard setup: both players in two columns; a click on a key waits for the new one. */
+  function keyboardPage(menu) {
+    for (const [player, n, column] of [['p1', 1, 0], ['p2', 2, 1]]) {
+      KEYS.forEach((k, i) => {
+        const line = el('div', `row key-row col-${column}`);
+        line.style.top = `${51 + i * 15}px`;
+        line.append(el('span', 'row-label', `${t('rows.player', { n })} ${t(`rows.${k}`)}`));
+        const b = el('button', 'key-value', keyName(settings.keys[player][k]));
+        b.addEventListener('click', () => {
+          for (const other of menu.querySelectorAll('.key-value.waiting')) {
+            other.classList.remove('waiting');
+            other.textContent = other.dataset.name;
+          }
+          b.dataset.name = b.textContent;
+          b.classList.add('waiting');
+          b.textContent = t('rows.pressKey');
+          waitingKey = { player, key: k };
+        });
+        line.append(b);
+        menu.append(line);
+      });
+    }
+  }
+  addEventListener(
+    'keydown',
+    (e) => {
+      if (!waitingKey || emu) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (e.key !== 'Escape') {
+        const retro = RETRO(e.code);
+        if (retro) {
+          settings.keys[waitingKey.player][waitingKey.key] = retro;
+          saveSettings();
+        }
+      }
+      show(page);
+    },
+    true,
+  );
+
   $('launch').addEventListener('click', () => play());
-  $('import').addEventListener('click', importRoms);
+  $('import').addEventListener('click', () => scan());
   $('exit').addEventListener('click', () => sdk.close());
 
   // ------------------------------------------------------------ keys
@@ -522,31 +832,32 @@
   // ------------------------------------------------------------ Cass
 
   sdk.actions.register('play', {
-    description: 'Pone a jugar un juego de la biblioteca. Dile cuál.',
-    params: { game: 'el nombre del juego, por ejemplo "Metal Slug" o "kof98"' },
+    description: 'Plays a game of the library. Say which.',
+    params: { game: 'the game\'s name, for example "Metal Slug" or "kof98"' },
     run: async ({ game }) => {
       const q = String(game ?? '').toLowerCase();
       const i = games.findIndex((g) => g.set === q || g.title.toLowerCase().includes(q));
-      if (i < 0) return `no tengo "${game}" en la biblioteca`;
+      if (i < 0) return `"${game}" is not in the library`;
       play(i);
-      return `jugando ${games[i].title}`;
+      return `playing ${games[i].title}`;
     },
   });
-  sdk.actions.register('stop', { description: 'Detiene el juego.', params: {}, run: () => (stop(), 'detenido') });
+  sdk.actions.register('stop', { description: 'Stops the game.', params: {}, run: () => (stop(), 'stopped') });
   sdk.actions.register('list', {
-    description: 'Qué juegos hay en la biblioteca.',
+    description: 'Which games the library has.',
     params: {},
-    run: () => (games.length ? games.map((g) => g.title).join(', ') : 'la biblioteca está vacía'),
+    run: () => (games.length ? games.map((g) => g.title).join(', ') : 'the library is empty'),
   });
 
   // ------------------------------------------------------------ start
 
   fit();
   frames();
-  render();
   intro();
-  event('FinalBurn Neo listo');
   sdk.ready.then(async () => {
+    await initLanguage();
+    await loadSettings();
+    event(t('events.ready'));
     where = await sdk.appFiles.folder().catch(() => '');
     await loadBackground();
     await scan();

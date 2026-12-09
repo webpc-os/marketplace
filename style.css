@@ -64,9 +64,7 @@ button {
 .bg {
   position: absolute;
   inset: 0 0 16px 0;
-  background:
-    repeating-linear-gradient(115deg, rgb(120 110 255 / 7%) 0 2px, transparent 2px 9px),
-    radial-gradient(120% 90% at 70% 30%, #5a46e0 0%, #2a1c8c 38%, #120a4a 70%, #05031c 100%);
+  background: radial-gradient(120% 90% at 70% 30%, #5a46e0 0%, #2a1c8c 38%, #120a4a 70%, #05031c 100%);
   background-size: cover;
   background-position: center;
 }
@@ -226,25 +224,121 @@ svg.frames {
 
 /* ------------------------------------------------------------ options, buttons */
 
+/* The options panel's pages, placed by the stage's lines NeoRAGEx writes them on (app.js gives
+   each line's top as its capitals' top; the panel starts at y 5, x 228). Choices in RAGE Tall,
+   centered; settings rows in RAGE, a label and its value in fixed columns. A choice under the
+   mouse turns yellow, as NeoRAGEx's. */
 .menu {
   position: absolute;
-  inset: 37px 1px 0 0;
-  display: grid;
-  justify-items: center;
-  align-content: start;
+  inset: 0;
 }
-.menu button {
-  font: 19px/30px 'RAGE Tall', monospace;
+.choice,
+.page-title {
+  position: absolute;
+  left: 0;
+  right: 1px;
+  margin-top: -8px; /* RAGE Tall's capitals start 3 px into its 19 px line; the panel, 5 px down */
+  font: 19px/19px 'RAGE Tall', monospace;
   color: #f8fcf8;
+  text-align: center;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.menu button:hover,
-.menu button:focus-visible {
-  color: var(--light);
+.page-title {
+  top: 21px;
 }
-.menu button[aria-disabled='true'] {
-  color: var(--dim);
+.choice:hover,
+.choice:focus-visible,
+.row-action:hover,
+.row-action:focus-visible,
+.arrow:hover,
+.key-value:hover,
+.slider-line:hover {
+  color: #f0f000;
+}
+.choice:hover .slider-knob,
+.slider-line:hover .slider-knob {
+  background: #f0f000;
+}
+.row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin-top: -7px; /* RAGE's capitals start 2 px into its 11 px line; the panel, 5 px down */
+  height: 11px;
+  font: 11px/11px 'RAGE', monospace;
+  color: #f8fcf8;
+  white-space: nowrap;
+}
+.row-label,
+.row-action {
+  position: absolute;
+  left: 70px; /* x 298 on the stage */
+}
+.row-value,
+.row-text,
+.slider {
+  position: absolute;
+  left: 213px; /* x 441 */
+  display: flex;
+  gap: 0;
+}
+.menu[data-page='directories'] .row-label,
+.menu[data-page='directories'] .row-action {
+  left: 22px; /* x 250 */
+}
+.menu[data-page='directories'] .row-text {
+  left: 152px; /* x 380 */
+}
+.arrow {
+  width: 8px;
+}
+.value {
+  padding: 0 1px;
+}
+.row-note {
+  text-align: center;
+  color: var(--list);
+}
+.slider {
+  align-items: center;
+}
+.slider-end {
+  padding: 0 1px;
+}
+.slider-line {
+  position: relative;
+  width: 88px;
+  height: 11px;
+  background: linear-gradient(#f8fcf8, #f8fcf8) center / 100% 1px no-repeat;
+}
+.slider-knob {
+  position: absolute;
+  top: 0;
+  width: 7px;
+  height: 11px;
+  background: #f8fcf8;
+}
+.key-row .row-label {
+  left: 22px; /* x 250 */
+}
+.key-row .key-value {
+  position: absolute;
+  left: 132px; /* x 360 */
+}
+.key-row.col-1 .row-label {
+  left: 222px; /* x 450 */
+}
+.key-row.col-1 .key-value {
+  left: 332px; /* x 560 */
+}
+.key-value.waiting {
+  color: #f0f000;
+}
+/* While it searches or loads: the hourglass. */
+.stage.busy,
+.stage.busy * {
+  cursor: wait !important;
 }
 .btn {
   position: absolute;
@@ -258,16 +352,14 @@ svg.frames {
   color: var(--white);
 }
 .btn:active {
-  box-shadow: inset -1px -1px 0 var(--light), inset 1px 1px 0 var(--dark);
-  line-height: 23px;
+  box-shadow: inset 1px 1px 0 var(--dark);
+  padding: 1px 0 0 1px;
 }
 .btn:focus-visible {
   outline: 1px dotted #fff;
   outline-offset: -4px;
 }
-.btn[aria-disabled='true'] {
-  color: var(--dim);
-}
+
 
 /* ------------------------------------------------------------ preview, events */
 
@@ -282,8 +374,7 @@ svg.frames {
 }
 .preview img {
   max-width: 190px;
-  max-height: 133px;
-  image-rendering: pixelated;
+  max-height: 133px; /* a shot is shrunk to fit, keeping its shape; smoothly, so no line is lost */
 }
 .events {
   position: absolute;
@@ -321,4 +412,15 @@ svg.frames {
   object-fit: contain;
   image-rendering: pixelated;
   outline: none;
+}
+.game.fill canvas {
+  object-fit: fill;
+}
+/* Scanlines: a dark line every third screen line over the game. */
+.game.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 35%) 2px 3px);
 }
