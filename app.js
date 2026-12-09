@@ -662,11 +662,23 @@
   };
 
   const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? '' });
+  /** NeoRAGEx's click, heard only when a choice of a menu is picked (sfx/click.wav, our own
+   * double tick drawn by sfx/make-click.py); not with Sound off. */
+  const CLICK = new Audio('sfx/click.wav');
+  CLICK.preload = 'auto';
+  const click = () => {
+    if (!settings.sound) return;
+    const sound = CLICK.cloneNode();
+    sound.play().catch(() => {});
+  };
   /** A choice of a menu, at a line of the panel (the stage's y of its capitals). */
   const choice = (label, action, y) => {
     const b = el('button', 'choice', label);
     b.style.top = `${y}px`;
-    b.addEventListener('click', action);
+    b.addEventListener('click', () => {
+      click();
+      action();
+    });
     return b;
   };
   let waitingKey = null; // the key setup's cell waiting for a key
