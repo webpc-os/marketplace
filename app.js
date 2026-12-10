@@ -309,7 +309,8 @@
         return { set, file, path: file ? `${ROMS}/${file}` : null, have: !!file, title, year, maker, known: set in GAMES, snap: snaps.get(set) ?? null };
       })
       .sort((a, b) => a.title.localeCompare(b.title));
-    pick = games.length ? Math.max(0, games.findIndex((g) => g.set === (was ?? games.find((x) => x.have)?.set))) : -1;
+    pick = games.findIndex((g) => g.have && g.set === was);
+    if (pick < 0) pick = games.findIndex((g) => g.have);
     top = 0;
     render();
     busy(false);
@@ -331,7 +332,7 @@
       li.classList.toggle('have', g.have);
       li.setAttribute('aria-selected', String(i === pick));
       li.addEventListener('click', () => choose(i));
-      li.addEventListener('dblclick', () => play(i));
+      li.addEventListener('dblclick', () => games[i].have && play(i));
       list.append(li);
     });
     scrollTo(top);
@@ -340,7 +341,8 @@
   const listTitle = () => ($('listTitle').textContent = t('panels.games', { found: games.filter((g) => g.have).length, known: Object.keys(GAMES).length }));
 
   function choose(i, quiet = false) {
-    if (i < 0 || i >= games.length) return;
+    // As NeoRAGEx: a game without its ROM is not chosen (a click on it does nothing).
+    if (i < 0 || i >= games.length || !games[i].have) return;
     if (i === pick && !quiet) return;
     pick = i;
     for (const [k, li] of [...$('games').children].entries()) li.setAttribute('aria-selected', String(k === i));
@@ -567,16 +569,18 @@
     if (copied) await scan();
   }
 
-  /** The picture behind the frontend: skin.png in the app's folder (App Files/Neo Arcade/skin.png),
-   * if there is one and it was not taken off; else black. NeoRAGEx's own is built into it. */
+  /** The picture behind the frontend: the person's skin.png in the app's folder (Misc > Pick
+   * background), else the app's own skin.jpg, unless taken off (Misc > No background): black. */
   const SKIN = 'skin.png';
+  const OWN_SKIN = 'skin.jpg';
   async function loadBackground() {
     const bg = $('bg');
-    const off = (await sdk.storage.get('skin').catch(() => null)) === 'off';
-    const has = (await listed('')).some((it) => it.kind === 'file' && it.name.toLowerCase() === SKIN);
-    if (off || !has) return bg.classList.remove('picture');
+    if ((await sdk.storage.get('skin').catch(() => null)) === 'off') return bg.classList.remove('picture');
+    const names = new Set((await listed('')).filter((it) => it.kind === 'file').map((it) => it.name.toLowerCase()));
+    const file = names.has(SKIN) ? SKIN : names.has(OWN_SKIN) ? OWN_SKIN : null;
+    if (!file) return bg.classList.remove('picture');
     try {
-      const url = URL.createObjectURL(await read(SKIN, 'image/png'));
+      const url = URL.createObjectURL(await read(file, file === SKIN ? 'image/png' : 'image/jpeg'));
       bg.style.setProperty('--picture', `url("${url}")`);
       bg.classList.add('picture');
     } catch {
@@ -881,19 +885,22 @@
 
   $('games').addEventListener('keydown', (e) => {
     const steps = { ArrowDown: 1, ArrowUp: -1, PageDown: ROWS, PageUp: -ROWS };
+    // Keys move among the games whose ROM is there (the others cannot be chosen).
+    const playable = games.map((g, i) => (g.have ? i : -1)).filter((i) => i >= 0);
+    const at = playable.indexOf(pick);
     if (e.key in steps) {
       e.preventDefault();
-      choose(Math.max(0, Math.min(games.length - 1, pick + steps[e.key])));
+      if (playable.length) choose(playable[Math.max(0, Math.min(playable.length - 1, (at < 0 ? 0 : at) + steps[e.key]))]);
     } else if (e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
-      choose(e.key === 'Home' ? 0 : games.length - 1);
+      if (playable.length) choose(e.key === 'Home' ? playable[0] : playable[playable.length - 1]);
     } else if (e.key === 'Enter') play();
     else if (e.key.length === 1 && /\S/.test(e.key)) {
-      // A letter jumps to the next game that starts with it.
+      // A letter jumps to the next game there that starts with it.
       const k = e.key.toLowerCase();
-      const from = games.findIndex((g, i) => i > pick && g.title.toLowerCase().startsWith(k));
-      const i = from >= 0 ? from : games.findIndex((g) => g.title.toLowerCase().startsWith(k));
-      if (i >= 0) choose(i);
+      const starts = playable.filter((i) => games[i].title.toLowerCase().startsWith(k));
+      const i = starts.find((i) => i > pick) ?? starts[0];
+      if (i !== undefined) choose(i);
     }
   });
   addEventListener('keydown', (e) => {

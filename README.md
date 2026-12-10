@@ -12,9 +12,9 @@ ships in `core/`, so it works offline.
 - Saved games: `saves/<set>.state` (F2 saves, F4 loads).
 
 - Import looks for the ROMs again, as NeoRAGEx's does; Directories > Add roms copies zips you
-  pick into `roms/`; the frontend's background is `skin.png` in its folder (black
-  without one); Misc > Pick background makes a picture of yours that `skin.png`, No background
-  takes it off.
+  pick into `roms/`; the frontend's background is `skin.jpg`, the SNK characters
+  collage such frontends wore; Misc > Pick background puts a picture of yours instead (copied as
+  `skin.png` in its folder), No background leaves it black.
 - Options, as NeoRAGEx's pages: Controls (keyboard setup for both players, hotkeys),
   Directories, Video (interpolation, scanlines, aspect), Audio (volume, sound), Machine
   (system: arcade, console or UniBIOS) and Misc (language, the skin). Each is a real
@@ -42,6 +42,9 @@ buttons) and RAGE Tall (19 px: the options), built from the drawings in `type/sr
 (accents, ñ, signs, the tall lowercase) were drawn in the same style.
 
 ## Third parties
+
+- `skin.jpg`: a collage of SNK's characters, as NeoRAGEx and the emulators of its day showed
+  behind their menus. Its artwork belongs to SNK; it goes if they ask.
 
 - `nostalgist.js`: Nostalgist 0.22.0, MIT (`LICENSE-nostalgist.txt`).
 - `core/fbneo_libretro.{js,wasm}`: FinalBurn Neo's libretro core, RetroArch 1.22.2

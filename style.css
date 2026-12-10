@@ -85,6 +85,15 @@ button {
 .bg.picture {
   background: var(--picture) center / cover no-repeat;
 }
+/* The theme's tint: a translucent blue over whatever picture is behind, so any photo looks like
+   NeoRAGEx's dark blue one and the white words read on it. Each frame's veil (a translucent
+   black) darkens it further inside the panels. */
+.tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgb(30 15 200 / 65%);
+}
 .footer {
   position: absolute;
   left: 0;
@@ -114,7 +123,7 @@ svg.frames {
 }
 .veil {
   position: absolute;
-  background: rgb(0 4 40 / 50%);
+  background: rgb(0 0 0 / 50%);
   opacity: 0;
 }
 .panel {
