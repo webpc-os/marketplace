@@ -1,4 +1,4 @@
-# Neo Arcade RAGE Tall: 8 px cells, 19 rows (3 above the capitals, baseline under row 18). Its
+# NeoRAYx RAGE Tall: 8 px cells, 19 rows (3 above the capitals, baseline under row 18). Its
 # capitals measured from NeoRAGEx 5.2's menu; the rest drawn here or stretched from RAGE (each row
 # doubled, one more under the top, corners rounded: the rule its own capitals follow).
 

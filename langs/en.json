@@ -36,7 +36,7 @@
     "system": "SYSTEM",
     "language": "LANGUAGE",
     "compatible": "COMPATIBLE ROMS",
-    "about": "ABOUT NEO ARCADE",
+    "about": "ABOUT NEORAYX",
     "pressKey": "PRESS A KEY",
     "up": "UP",
     "down": "DOWN",
@@ -123,11 +123,11 @@
     "es": "ESPAÑOL"
   },
   "about": {
-    "title": "About Neo Arcade",
+    "title": "About NeoRAYx",
     "version": "Version {version}",
-    "inspired": "Inspired by NeoRAGEx's frontend",
-    "emulation": "Emulation: FinalBurn Neo, non-commercial license",
-    "nostalgist": "Runs with Nostalgist (MIT)",
+    "inspired": "Frontend inspired by NeoRAGEx",
+    "emulation": "Emulation: FinalBurn Neo, by Team FBNeo (non-commercial license)",
+    "nostalgist": "Its libretro core runs with Nostalgist (MIT)",
     "skin": "Background artwork: SNK's characters",
     "ok": "OK"
   }

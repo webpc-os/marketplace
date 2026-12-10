@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds Neo Arcade's RAGE pixel fonts from their drawings (type/src/*.txt) into WOFF files.
+"""Builds NeoRAYx's RAGE pixel fonts from their drawings (type/src/*.txt) into WOFF files.
 
 Each drawing is a character on its own line, then its rows ('#' a pixel, '.' none). Both fonts are
 monospaced (8 px cells, as NeoRAGEx's), each glyph centred in its cell. A pixel is 100 font units and

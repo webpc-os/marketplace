@@ -1,4 +1,4 @@
-# Neo Arcade RAGE: 8 px cells, 11 rows (baseline under row 9). Measured from
+# NeoRAYx RAGE: 8 px cells, 11 rows (baseline under row 9). Measured from
 # NeoRAGEx 5.2 screenshots; letters missing there drawn here in the same style.
 
 !

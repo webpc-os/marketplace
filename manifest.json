@@ -1,6 +1,6 @@
 {
-  "id": "app.webpc.neo-arcade",
-  "name": "Neo Arcade",
+  "id": "app.webpc.neorayx",
+  "name": "NeoRAYx",
   "version": "0.4.0",
   "description": "Play Neo Geo and classic arcade games from your own ROMs with keyboard or controller, fully offline. Put your ROMs in its folder and they appear ready to play.",
   "author": "WebPC",

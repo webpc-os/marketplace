@@ -1,4 +1,4 @@
-// Neo Arcade: the zips in its own folder (App Files/Neo Arcade/roms, where the person drops
+// NeoRAYx: the zips in its own folder (App Files/NeoRAYx/roms, where the person drops
 // them or Directories > Add roms copies them), played by FinalBurn Neo (Nostalgist runs
 // RetroArch's FBNeo core, served from this app's folder: it works offline). The frontend is
 // the RAGE theme, NeoRAGEx's: the game list, the options (pages as NeoRAGEx's: controls,
@@ -542,10 +542,10 @@
 
   // ------------------------------------------------------------ the folder, the background
 
-  /** A folder of the app's as the person sees it in Files: App Files/Neo Arcade/<name>. */
+  /** A folder of the app's as the person sees it in Files: App Files/NeoRAYx/<name>. */
   const folderOf = (name) => {
     const at = where.indexOf('/App Files/');
-    return `${at >= 0 ? where.slice(at + 1) : where || 'App Files/Neo Arcade'}/${name}`;
+    return `${at >= 0 ? where.slice(at + 1) : where || 'App Files/NeoRAYx'}/${name}`;
   };
   const shortWhere = () => folderOf(ROMS);
   /** Copies the zips the person picks into roms/, then looks for the ROMs again. */
