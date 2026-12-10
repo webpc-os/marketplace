@@ -120,6 +120,9 @@ svg.frames {
   white-space: nowrap;
   opacity: 0;
 }
+.panel.right .title {
+  left: 17px; /* x 245: the right frames start at x 225 */
+}
 .drawing .title {
   opacity: 1;
   transition: opacity 0s var(--at, 0ms);
@@ -221,6 +224,14 @@ svg.frames {
   top: 0;
   height: 26px;
 }
+/* A pressed arrow, as NeoRAGEx's: dark top and left, no dark bottom, its arrow a pixel down and
+   right (the thumb shows nothing when held or dragged). */
+.scroll .arrow:active {
+  box-shadow: inset 1px 1px 0 var(--dark);
+}
+.scroll .arrow:active::after {
+  margin: 1px 0 0 1px;
+}
 
 /* ------------------------------------------------------------ options, buttons */
 
@@ -247,8 +258,8 @@ svg.frames {
 .page-title {
   top: 21px;
 }
-.choice:hover,
-.choice:focus-visible,
+.choice:not(.rising):hover,
+.choice:not(.rising):focus-visible,
 .row-action:hover,
 .row-action:focus-visible,
 .arrow:hover,
@@ -294,7 +305,8 @@ svg.frames {
   width: 8px;
 }
 .value {
-  padding: 0 1px;
+  display: inline-block;
+  text-align: center;
 }
 .row-note {
   text-align: center;

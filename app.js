@@ -184,11 +184,13 @@
   };
   addEventListener('resize', fit);
 
+  /** Each frame's outer box (x, y, width, height), measured from NeoRAGEx: the tube's outer
+   * edges at x 5-215 and 225-635, y 5-310 (the list), 5-285 (the options) and 315-470. */
   const PANELS = [
-    [5, 5, 210, 300],
-    [228, 5, 407, 278],
-    [5, 315, 210, 153],
-    [228, 315, 407, 153],
+    [5, 5, 211, 306],
+    [225, 5, 411, 281],
+    [5, 315, 211, 156],
+    [225, 315, 411, 156],
   ];
   const TUBE = [
     [10, '--tube-1'],
@@ -593,7 +595,11 @@
     settings[key] = values[(at + step + values.length) % values.length];
     changed();
   };
-  const yesNo = (key) => ({ value: () => t(settings[key] ? 'values.yes' : 'values.no'), change: () => ((settings[key] = !settings[key]), changed()) });
+  const yesNo = (key) => ({
+    value: () => t(settings[key] ? 'values.yes' : 'values.no'),
+    values: () => [t('values.yes'), t('values.no')],
+    change: () => ((settings[key] = !settings[key]), changed()),
+  });
   const PAGES = {
     main: () => ({
       choices: [
@@ -610,7 +616,7 @@
       choices: [
         ['menu.keyboard', () => show('keyboard')],
         ['menu.hotkeys', () => show('hotkeys')],
-        ['menu.backToMain', () => show('main')],
+        ['menu.backToMain', () => show('main'), false],
       ],
     }),
     keyboard: () => ({ title: 'menu.keyboard', keyboard: true, back: 'controls' }),
@@ -635,7 +641,12 @@
       rows: [
         { label: t('rows.smooth'), ...yesNo('smooth'), later: true },
         { label: t('rows.scanlines'), ...yesNo('scanlines') },
-        { label: t('rows.aspect'), value: () => t(settings.aspect === 'fill' ? 'values.aspectFill' : 'values.aspect43'), change: cycle('aspect', ['4:3', 'fill']) },
+        {
+          label: t('rows.aspect'),
+          value: () => t(settings.aspect === 'fill' ? 'values.aspectFill' : 'values.aspect43'),
+          values: () => [t('values.aspect43'), t('values.aspectFill')],
+          change: cycle('aspect', ['4:3', 'fill']),
+        },
       ],
       back: 'main',
     }),
@@ -653,6 +664,7 @@
         {
           label: t('rows.system'),
           value: () => t({ MVS: 'values.arcade', AES: 'values.console', UNIBIOS: 'values.unibios' }[settings.system]),
+          values: () => [t('values.arcade'), t('values.console'), t('values.unibios')],
           change: cycle('system', ['MVS', 'AES', 'UNIBIOS']),
           later: true,
         },
@@ -665,6 +677,7 @@
         {
           label: t('rows.language'),
           value: () => en.language?.[language] ?? language.toUpperCase(),
+          values: () => LANGUAGES.map((code) => en.language?.[code] ?? code.toUpperCase()),
           change: (step) => setLanguage(LANGUAGES[(LANGUAGES.indexOf(language) + step + LANGUAGES.length) % LANGUAGES.length]),
         },
         { label: t('rows.pickBackground'), action: pickBackground },
@@ -686,13 +699,31 @@
     const sound = CLICK.cloneNode();
     sound.play().catch(() => {});
   };
-  /** A choice of a menu, at a line of the panel (the stage's y of its capitals). */
-  const choice = (label, action, y) => {
+  /** A choice of a menu, at a line of the panel (the stage's y of its capitals). One that opens
+   * a page (`rise`) does it as NeoRAGEx: the rest of the panel goes at once, the choice (white
+   * again) rises to the title's line at about 20 px every 25 ms, then the page shows. Back and
+   * Back to main change at once. */
+  const TITLE_Y = 21;
+  const RISE_PX_PER_MS = 0.7;
+  let rising = false;
+  const choice = (label, action, y, rise = false) => {
     const b = el('button', 'choice', label);
     b.style.top = `${y}px`;
     b.addEventListener('click', () => {
+      if (rising) return;
       click();
-      action();
+      if (!rise || y <= TITLE_Y) return action();
+      rising = true;
+      const menu = $('menu');
+      for (const other of [...menu.children]) if (other !== b) other.remove();
+      b.classList.add('rising');
+      b.style.transition = `top ${Math.round((y - TITLE_Y) / RISE_PX_PER_MS)}ms linear`;
+      requestAnimationFrame(() => (b.style.top = `${TITLE_Y}px`));
+      const done = () => {
+        rising = false;
+        action();
+      };
+      b.addEventListener('transitionend', done, { once: true });
     });
     return b;
   };
@@ -709,7 +740,7 @@
     if (spec.choices) {
       // The main menu starts at its top; a menu of pages under its title.
       const first = spec.title ? 81 : 50;
-      spec.choices.forEach(([word, action], i) => menu.append(choice(t(word), action, first + i * 30)));
+      spec.choices.forEach(([word, action, rise = true], i) => menu.append(choice(t(word), action, first + i * 30, rise)));
     }
     let backAt = 248;
     if (spec.rows) {
@@ -747,7 +778,12 @@
       const right = el('button', 'arrow', '►');
       left.addEventListener('click', () => row.change(-1));
       right.addEventListener('click', () => row.change(1));
-      value.append(left, el('span', 'value', row.value()), right);
+      // As NeoRAGEx's: ◄ always in its column, ► fixed past the longest value the row can
+      // show, the value centered between them; the arrows never move as the value changes.
+      const shown = el('span', 'value', row.value());
+      const longest = Math.max(...(row.values?.() ?? [row.value()]).map((v) => [...v].length));
+      shown.style.width = `${longest * 8}px`;
+      value.append(left, shown, right);
       line.append(value);
     }
     return line;
