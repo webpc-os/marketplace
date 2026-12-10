@@ -86,10 +86,13 @@
     fullscreen: true, // as NeoRAGEx, which always took the whole screen
     volume: 8, // of 10, as NeoRAGEx's 80
     sound: true,
-    system: 'MVS',
+    region: 'EUROPEAN', // the Neo Geo BIOS's (Machine > Language: the games' own texts)
+    system: 'ARCADE',
+    unibios: false,
     keys: {
-      p1: { up: 'up', down: 'down', left: 'left', right: 'right', a: 'z', b: 'x', c: 'a', d: 's', coin: 'rshift', start: 'enter' },
-      p2: { up: 'keypad8', down: 'keypad2', left: 'keypad4', right: 'keypad6', a: 'b', b: 'n', c: 'm', d: 'comma', coin: 'num3', start: 'num1' },
+      // NeoRAGEx's own: A S D F for player 1's buttons, B N M . for player 2's.
+      p1: { up: 'up', down: 'down', left: 'left', right: 'right', a: 'a', b: 's', c: 'd', d: 'f', coin: 'rshift', start: 'enter' },
+      p2: { up: 'keypad8', down: 'keypad2', left: 'keypad4', right: 'keypad6', a: 'b', b: 'n', c: 'm', d: 'period', coin: 'num3', start: 'num1' },
     },
   };
   let settings = structuredClone(DEFAULTS);
@@ -97,6 +100,14 @@
     const saved = await sdk.storage.get('settings').catch(() => null);
     if (saved && typeof saved === 'object') {
       settings = { ...structuredClone(DEFAULTS), ...saved, keys: { p1: { ...DEFAULTS.keys.p1, ...saved.keys?.p1 }, p2: { ...DEFAULTS.keys.p2, ...saved.keys?.p2 } } };
+      // Before 0.4: system was MVS, AES or UNIBIOS in one setting.
+      if (settings.system === 'UNIBIOS') Object.assign(settings, { system: 'ARCADE', unibios: true });
+      if (settings.system === 'AES') settings.system = 'CONSOLE';
+      if (settings.system === 'MVS') settings.system = 'ARCADE';
+      // Before 0.4 the buttons' keys were Z X A S and B N M , : untouched, they become NeoRAGEx's.
+      const p1 = settings.keys.p1, p2 = settings.keys.p2;
+      if (p1.a === 'z' && p1.b === 'x' && p1.c === 'a' && p1.d === 's') Object.assign(p1, { a: 'a', b: 's', c: 'd', d: 'f' });
+      if (p2.d === 'comma' && p2.a === 'b' && p2.b === 'n' && p2.c === 'm') p2.d = 'period';
     }
     applyView();
   }
@@ -142,6 +153,7 @@
       input_exit_emulator: 'nul',
       input_menu_toggle: 'nul',
       video_smooth: settings.smooth,
+      video_gpu_screenshot: false, // F12 shots at the game's own size (320 x 224), not the screen's
       audio_mute_enable: !settings.sound,
       audio_volume: settings.volume <= 0 ? -80 : Math.round(20 * Math.log10(settings.volume / 10) * 10) / 10,
     };
@@ -264,7 +276,6 @@
         path.style.strokeDasharray = 'none';
         path.style.strokeDashoffset = '0';
       }
-      for (const title of document.querySelectorAll('.panel .title')) title.style.transition = 'none';
       removeEventListener('pointerdown', finish, true);
       removeEventListener('keydown', finish, true);
     };
@@ -311,7 +322,6 @@
       })
       .sort((a, b) => a.title.localeCompare(b.title));
     pick = games.findIndex((g) => g.have && g.set === was);
-    if (pick < 0) pick = games.findIndex((g) => g.have);
     top = 0;
     render();
     busy(false);
@@ -333,9 +343,14 @@
       li.classList.toggle('have', g.have);
       li.setAttribute('aria-selected', String(i === pick));
       li.addEventListener('click', () => choose(i));
+      li.addEventListener('pointerenter', () => {
+        pointed = i;
+        preview();
+      });
       li.addEventListener('dblclick', () => games[i].have && play(i));
       list.append(li);
     });
+    pointed = -1;
     scrollTo(top);
     listTitle();
   }
@@ -350,12 +365,14 @@
     if (i < top) scrollTo(i);
     else if (i >= top + ROWS) scrollTo(i - ROWS + 1);
     preview();
-    if (!quiet) about(games[i]);
+    if (quiet) return;
+    click();
+    about(games[i]);
   }
   /** What the events say about the chosen game. */
   function about(g) {
     const needsBios = g.known && !window.NEO_NOT_NEOGEO.has(g.set) && !hasBios;
-    event([g.title, g.year, g.maker].filter(Boolean).join(', '));
+    event(t('events.selected', { game: g.title }));
     if (!g.have) event(t('events.missing', { file: `${g.set}.zip` }), true);
     else if (needsBios) event(t('events.needsBios'), true);
     else if (!g.known) event(t('events.unverified'));
@@ -367,11 +384,14 @@
     if (!thumbs.has(game.snap)) thumbs.set(game.snap, read(game.snap, 'image/png').then((b) => URL.createObjectURL(b)).catch(() => null));
     return thumbs.get(game.snap);
   }
+  /** The game under the pointer in the list, whose shot the preview shows meanwhile (NeoRAGEx
+   * does: nothing when it has none); off the list, the chosen game's again. */
+  let pointed = -1;
   async function preview() {
-    const g = games[pick];
+    const g = games[pointed >= 0 ? pointed : pick];
     const snap = $('snap');
     const url = await picture(g);
-    if (games[pick] !== g) return;
+    if (games[pointed >= 0 ? pointed : pick] !== g) return;
     snap.hidden = !url;
     if (url) snap.src = url;
   }
@@ -380,14 +400,52 @@
 
   const most = () => Math.max(0, games.length - ROWS);
   function scrollTo(line) {
+    wheelPx = null;
     top = Math.max(0, Math.min(most(), line));
     $('games').scrollTop = top * ROW;
     const room = $('track').clientHeight - THUMB;
     $('thumb').style.top = `${most() ? Math.round((top / most()) * room) : 0}px`;
   }
+  $('games').addEventListener('pointerleave', () => {
+    pointed = -1;
+    preview();
+  });
+  // By the distance turned: a mouse wheel's notch moves 3 lines at once; a trackpad's small
+  // steps move the list pixel by pixel, and when the fingers stop it settles on the nearest line.
+  let wheelPx = null; // the list's scroll while a trackpad moves it
+  let settleTimer = 0;
+  const setScrollPx = (px) => {
+    const max = most() * ROW;
+    wheelPx = Math.max(0, Math.min(max, px));
+    $('games').scrollTop = wheelPx;
+    top = Math.round(wheelPx / ROW);
+    const room = $('track').clientHeight - THUMB;
+    $('thumb').style.top = `${max ? Math.round((wheelPx / max) * room) : 0}px`;
+  };
+  const settle = () => {
+    const from = wheelPx;
+    const to = Math.round(from / ROW) * ROW;
+    const start = performance.now();
+    const step = (now) => {
+      if (wheelPx === null) return;
+      const k = Math.min(1, (now - start) / 90);
+      setScrollPx(from + (to - from) * (1 - (1 - k) * (1 - k)));
+      if (k < 1) requestAnimationFrame(step);
+      else wheelPx = null;
+    };
+    requestAnimationFrame(step);
+  };
   $('games').addEventListener('wheel', (e) => {
     e.preventDefault();
-    scrollTo(top + Math.sign(e.deltaY) * 3);
+    const px = e.deltaY * (e.deltaMode === 1 ? ROW : e.deltaMode === 2 ? ROWS * ROW : 1);
+    // A wheel's notch (lines, or 100 px and more at once): 3 lines, as before.
+    if (e.deltaMode !== 0 || Math.abs(px) >= 100) {
+      wheelPx = null;
+      return scrollTo(top + Math.sign(px) * 3);
+    }
+    setScrollPx((wheelPx ?? top * ROW) + px);
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(settle, 120);
   }, { passive: false });
   /** Holding an arrow (or the track) keeps it going, as a scroll bar does. */
   const repeat = (step) => {
@@ -410,8 +468,10 @@
   $('track').addEventListener('pointerdown', (e) => {
     if (e.target === $('thumb')) return;
     e.preventDefault();
-    const below = e.offsetY > $('thumb').offsetTop;
-    repeat(() => scrollTo(top + (below ? ROWS : -ROWS)));
+    // A page at a time towards the point pressed, stopping with the thumb over it (never past).
+    const room = $('track').clientHeight - THUMB;
+    const goal = Math.round((Math.max(0, Math.min(room, e.offsetY - THUMB / 2)) / room) * most());
+    repeat(() => scrollTo(goal > top ? Math.min(goal, top + ROWS) : Math.max(goal, top - ROWS)));
   });
   $('thumb').addEventListener('pointerdown', (e) => {
     e.preventDefault();
@@ -458,7 +518,7 @@
         resolveCoreJs: () => new URL('core/fbneo_libretro.js', location.href).href,
         resolveCoreWasm: () => new URL('core/fbneo_libretro.wasm', location.href).href,
         retroarchConfig: retroarch(),
-        retroarchCoreConfig: { 'fbneo-neogeo-mode': settings.system },
+        retroarchCoreConfig: { 'fbneo-neogeo-mode': biosMode() },
       });
       if (playing !== g) return stop();
       game.style.visibility = '';
@@ -535,10 +595,32 @@
     if (emu && playing && !playing.snap && !paused && performance.now() - started > SNAP_AFTER_MS) capture();
   }, 1000);
 
-  const fullscreen = () =>
-    Promise.resolve(document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()).catch((e) =>
-      event(t('events.fullscreenFailed', { error: e.message }), true),
-    );
+  /** Whether the app is on the whole screen: its frame, made so by the desktop (SDK 1.55 tells it),
+   * or its own page. */
+  const isFullscreen = () => !!document.fullscreenElement || !!sdk.window?.state?.().fullscreen;
+  /** On the whole screen or back: through the desktop (SDK 1.55, which can undo what it did when
+   * the app opened), else the page itself. */
+  const fullscreen = (on = !isFullscreen()) => {
+    const own = () => (on ? document.documentElement.requestFullscreen?.() : document.fullscreenElement && document.exitFullscreen());
+    const go = sdk.window?.setFullscreen && !document.fullscreenElement ? sdk.window.setFullscreen(on) : own();
+    return Promise.resolve(go).catch((e) => event(t('events.fullscreenFailed', { error: e.message }), true));
+  };
+  // Esc, or the desktop, leaving full screen: Video > Full screen says so, and the app opens
+  // that way next time.
+  let wasFullscreen = null;
+  const fullscreenChanged = () => {
+    const now = isFullscreen();
+    if (now === wasFullscreen) return;
+    const first = wasFullscreen === null;
+    wasFullscreen = now;
+    if (first || now === settings.fullscreen) return;
+    settings.fullscreen = now;
+    saveSettings();
+    tellOpenFullscreen();
+    if (page === 'video') show(page);
+  };
+  sdk.on?.('window', fullscreenChanged);
+  document.addEventListener('fullscreenchange', fullscreenChanged);
 
   // ------------------------------------------------------------ the folder, the background
 
@@ -548,70 +630,16 @@
     return `${at >= 0 ? where.slice(at + 1) : where || 'App Files/NeoRAYx'}/${name}`;
   };
   const shortWhere = () => folderOf(ROMS);
-  /** Copies the zips the person picks into roms/, then looks for the ROMs again. */
-  async function addRoms() {
-    const picked = await sdk.dialog.openFile({ title: t('dialogs.addRoms'), types: [{ label: t('dialogs.romsType'), extensions: ['zip'] }], multiple: true });
-    const files = Array.isArray(picked) ? picked : picked ? [picked] : [];
-    if (!files.length) return;
-    let copied = 0;
-    busy(true);
-    for (const file of files) {
-      try {
-        event(t('events.adding', { name: file.name }));
-        const response = await fetch(await sdk.files.streamUrl(file.path));
-        if (!response.ok) throw new Error(String(response.status));
-        await sdk.appFiles.writeBytes(`${ROMS}/${file.name}`, await toBase64(await response.blob()));
-        copied++;
-      } catch (e) {
-        event(t('events.addFailed', { name: file.name, error: e.message }), true);
-      }
-    }
-    busy(false);
-    if (copied) await scan();
-  }
-
-  /** The picture behind the frontend: the person's skin.png in the app's folder (Misc > Pick
-   * background), else the app's own skin.jpg, unless taken off (Misc > No background): black. */
-  const SKIN = 'skin.png';
-  const OWN_SKIN = 'skin.jpg';
+  /** The picture behind the frontend: the app's skin.jpg (black if it can't be read). */
   async function loadBackground() {
     const bg = $('bg');
-    if ((await sdk.storage.get('skin').catch(() => null)) === 'off') return bg.classList.remove('picture');
-    const names = new Set((await listed('')).filter((it) => it.kind === 'file').map((it) => it.name.toLowerCase()));
-    const file = names.has(SKIN) ? SKIN : names.has(OWN_SKIN) ? OWN_SKIN : null;
-    if (!file) return bg.classList.remove('picture');
     try {
-      const url = URL.createObjectURL(await read(file, file === SKIN ? 'image/png' : 'image/jpeg'));
+      const url = URL.createObjectURL(await read('skin.jpg', 'image/jpeg'));
       bg.style.setProperty('--picture', `url("${url}")`);
       bg.classList.add('picture');
     } catch {
       bg.classList.remove('picture');
     }
-  }
-  /** A picture the person picks, made skin.png (whatever it was, PNG from here on). */
-  async function pickBackground() {
-    const file = await sdk.dialog.openFile({ title: t('dialogs.background'), types: [{ label: t('dialogs.images'), extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'] }] });
-    const one = Array.isArray(file) ? file[0] : file;
-    if (!one) return;
-    try {
-      const response = await fetch(await sdk.files.streamUrl(one.path));
-      if (!response.ok) throw new Error(String(response.status));
-      const picture = await createImageBitmap(await response.blob());
-      const canvas = Object.assign(document.createElement('canvas'), { width: picture.width, height: picture.height });
-      canvas.getContext('2d').drawImage(picture, 0, 0);
-      const png = await new Promise((done, fail) => canvas.toBlob((b) => (b ? done(b) : fail(new Error('PNG'))), 'image/png'));
-      await sdk.appFiles.writeBytes(SKIN, await toBase64(png));
-      await sdk.storage.remove('skin');
-      await loadBackground();
-      event(t('events.background', { name: one.name }));
-    } catch (e) {
-      event(t('events.backgroundFailed', { error: e.message }), true);
-    }
-  }
-  async function noBackground() {
-    await sdk.storage.set('skin', 'off');
-    await loadBackground();
-    event(t('events.noBackground'));
   }
 
   // ------------------------------------------------------------ the options panel
@@ -639,17 +667,27 @@
         ['menu.audio', () => show('audio')],
         ['menu.machine', () => show('machine')],
         ['menu.misc', () => show('misc')],
+        // In the seventh place, where NeoRAGEx had its Shots factory (grey, never working here).
+        ['menu.about', () => show('about')],
       ],
     }),
     controls: () => ({
       title: 'menu.controls',
       choices: [
         ['menu.keyboard', () => show('keyboard')],
+        // Grey while no game controller is connected, as NeoRAGEx's Joystick setup.
+        ['menu.joystick', () => show('joystick'), true, () => !pads().length],
         ['menu.hotkeys', () => show('hotkeys')],
         ['menu.backToMain', () => show('main'), false],
       ],
     }),
     keyboard: () => ({ title: 'menu.keyboard', keyboard: true, back: 'controls' }),
+    // The controllers connected, in the order RetroArch gives them to the players.
+    joystick: () => ({
+      title: 'menu.joystick',
+      rows: pads().slice(0, 2).map((pad, i) => ({ label: t('rows.playerLong', { n: i + 1 }), text: pad.id.replace(/\s*\(.*$/, '').slice(0, 22).toUpperCase() })),
+      back: 'controls',
+    }),
     hotkeys: () => ({
       title: 'menu.hotkeys',
       rows: ['back', 'save', 'pause', 'load', 'rescan', 'fullscreen', 'shot'].map((k) => ({ label: t(`hotkeys.${k}`) })),
@@ -661,8 +699,6 @@
         { label: t('rows.romsPath'), text: shortWhere() },
         { label: t('rows.snapsPath'), text: folderOf('snaps') },
         { label: t('rows.savesPath'), text: folderOf('saves') },
-        { label: t('rows.openFolder'), action: () => sdk.appFiles.open(ROMS).catch((e) => event(t('events.folderFailed', { error: e.message }), true)) },
-        { label: t('rows.addRoms'), action: addRoms },
       ],
       back: 'main',
     }),
@@ -679,7 +715,7 @@
             settings.fullscreen = !settings.fullscreen;
             changed();
             tellOpenFullscreen();
-            if (settings.fullscreen !== !!document.fullscreenElement) fullscreen();
+            if (settings.fullscreen !== isFullscreen()) fullscreen(settings.fullscreen);
           },
         },
         {
@@ -702,14 +738,31 @@
     machine: () => ({
       title: 'menu.machine',
       rows: [
+        // As NeoRAGEx's: Language is the BIOS's region, the language the games write in.
+        {
+          label: t('rows.region'),
+          value: () => t(`values.${settings.region.toLowerCase()}`),
+          values: () => REGIONS.map((r) => t(`values.${r.toLowerCase()}`)),
+          change: cycle('region', REGIONS),
+          later: true,
+        },
         {
           label: t('rows.system'),
-          value: () => t({ MVS: 'values.arcade', AES: 'values.console', UNIBIOS: 'values.unibios' }[settings.system]),
-          values: () => [t('values.arcade'), t('values.console'), t('values.unibios')],
-          change: cycle('system', ['MVS', 'AES', 'UNIBIOS']),
+          value: () => t(settings.system === 'CONSOLE' ? 'values.console' : 'values.arcade'),
+          values: () => [t('values.arcade'), t('values.console')],
+          change: cycle('system', ['ARCADE', 'CONSOLE']),
           later: true,
         },
       ],
+      // Reset, grey as NeoRAGEx's from its menu (it resets the game playing).
+      reset: true,
+      back: 'main',
+    }),
+    // About, written on the panel as NeoRAGEx writes its pages: the name, version, copyright and
+    // credits, centered, then Back.
+    about: () => ({
+      title: 'menu.about',
+      lines: [`NeoRAYx ver.${VERSION}`, 'Copyright \u00a9 2026, WebPC', '', t('about.inspired'), t('about.authors'), '', t('about.emulation')],
       back: 'main',
     }),
     misc: () => ({
@@ -721,28 +774,29 @@
           values: () => LANGUAGES.map((code) => en.language?.[code] ?? code.toUpperCase()),
           change: (step) => setLanguage(LANGUAGES[(LANGUAGES.indexOf(language) + step + LANGUAGES.length) % LANGUAGES.length]),
         },
-        { label: t('rows.pickBackground'), action: pickBackground },
-        { label: t('rows.noBackground'), action: noBackground },
-        { label: t('rows.compatible'), action: () => sdk.dialog.alert(t('dialogs.compatibleTitle'), t('dialogs.compatible')) },
-        { label: t('rows.about'), action: showAbout },
+        { label: t('rows.unibios'), ...yesNo('unibios'), later: true },
       ],
       back: 'main',
     }),
   };
 
-  /** The About box, as WebPC's own apps show it (Minesweeper's): a dialog of its own page, with the
-   * desktop's frame (this window is skinned, its dialogs would be too). */
-  const VERSION = '0.4.0';
-  const showAbout = () => {
-    try {
-      sdk.window.open({ page: 'about.html', title: t('about.title'), width: 420, height: 250, modal: true, skinned: false, props: { language, version: VERSION } });
-    } catch (e) {
-      event(e.message, true);
-    }
+  /** The Neo Geo BIOS FinalBurn Neo starts the games with (its fbneo-neogeo-mode). */
+  const REGIONS = ['EUROPEAN', 'USA', 'JAPANESE'];
+  const biosMode = () => {
+    if (settings.unibios) return 'UNIBIOS';
+    const japan = settings.region === 'JAPANESE';
+    if (settings.system === 'CONSOLE') return japan ? 'AES_JAP' : 'AES_EUR'; // no console BIOS for the USA
+    return { EUROPEAN: 'MVS_EUR', USA: 'MVS_USA', JAPANESE: 'MVS_JAP' }[settings.region] ?? 'MVS_EUR';
   };
+  /** A centered choice moved sideways by `dx` (its width kept). */
+  const shift = (b, dx) => {
+    b.style.left = `${dx}px`;
+    b.style.right = `${1 - dx}px`;
+  };
+  const VERSION = '0.4.0';
   const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? '' });
-  /** NeoRAGEx's click, heard only when a choice of a menu is picked (sfx/click.wav); not with
-   * Sound off. */
+  /** NeoRAGEx's click, heard when a choice of a menu or a game of the list is picked
+   * (sfx/click.wav); not with Sound off. */
   const CLICK = new Audio('sfx/click.wav');
   CLICK.preload = 'auto';
   const click = () => {
@@ -757,9 +811,18 @@
   const TITLE_Y = 21;
   const RISE_PX_PER_MS = 0.7;
   let rising = false;
-  const choice = (label, action, y, rise = false) => {
+  /** The game controllers connected (the Gamepad API). */
+  const pads = () => [...(navigator.getGamepads?.() ?? [])].filter(Boolean);
+  addEventListener('gamepadconnected', () => ['controls', 'joystick'].includes(page) && show(page));
+  addEventListener('gamepaddisconnected', () => ['controls', 'joystick'].includes(page) && show(page === 'joystick' && !pads().length ? 'controls' : page));
+  const choice = (label, action, y, rise = false, off = false) => {
     const b = el('button', 'choice', label);
     b.style.top = `${y}px`;
+    if (off) {
+      b.classList.add('off');
+      b.disabled = true;
+      return b;
+    }
     b.addEventListener('click', () => {
       if (rising) return;
       click();
@@ -791,7 +854,8 @@
     if (spec.choices) {
       // The main menu starts at its top; a menu of pages under its title.
       const first = spec.title ? 81 : 50;
-      spec.choices.forEach(([word, action, rise = true], i) => menu.append(choice(t(word), action, first + i * 30, rise)));
+      // 30 px apart; the main menu's seventh 2 px closer, as NeoRAGEx draws it.
+      spec.choices.forEach(([word, action, rise = true, off], i) => menu.append(choice(t(word), action, first + i * 30 - (i === 6 ? 2 : 0), rise, !!off?.())));
     }
     let backAt = 248;
     if (spec.rows) {
@@ -805,8 +869,22 @@
       }
       if (n === 8) backAt = 264;
     }
+    if (spec.lines) {
+      spec.lines.forEach((text, i) => {
+        const line = el('div', 'row row-centered', text);
+        line.style.top = `${84 + i * 20}px`;
+        menu.append(line);
+      });
+    }
     if (spec.keyboard) keyboardPage(menu);
-    if (spec.back) menu.append(choice(t('menu.back'), () => show(spec.back), backAt));
+    if (spec.reset) {
+      // NeoRAGEx's Machine page: Reset and Back side by side, measured from it.
+      const reset = choice(t('menu.reset'), null, backAt, false, true);
+      const back = choice(t('menu.back'), () => show(spec.back), backAt);
+      shift(reset, -42);
+      shift(back, 46);
+      menu.append(reset, back);
+    } else if (spec.back) menu.append(choice(t('menu.back'), () => show(spec.back), backAt));
   }
 
   /** A row of settings: its label, and its value between ◄ ► (a click on either changes it), a
@@ -912,7 +990,9 @@
     const at = playable.indexOf(pick);
     if (e.key in steps) {
       e.preventDefault();
-      if (playable.length) choose(playable[Math.max(0, Math.min(playable.length - 1, (at < 0 ? 0 : at) + steps[e.key]))]);
+      // Nothing chosen yet: Down starts at the first game, Up at the last.
+      const from = at >= 0 ? at : steps[e.key] > 0 ? -1 : playable.length;
+      if (playable.length) choose(playable[Math.max(0, Math.min(playable.length - 1, from + steps[e.key]))]);
     } else if (e.key === 'Home' || e.key === 'End') {
       e.preventDefault();
       if (playable.length) choose(e.key === 'Home' ? playable[0] : playable[playable.length - 1]);
@@ -940,7 +1020,7 @@
     if (e.key in keys) {
       e.preventDefault();
       keys[e.key]();
-    } else if (e.key === 'Escape' && !document.fullscreenElement) {
+    } else if (e.key === 'Escape' && !isFullscreen()) {
       e.preventDefault();
       stop();
     }
@@ -980,7 +1060,7 @@
     const go = () => {
       removeEventListener('pointerdown', go, true);
       removeEventListener('keydown', go, true);
-      if (settings.fullscreen && !document.fullscreenElement) fullscreen();
+      if (settings.fullscreen && !isFullscreen()) fullscreen(true);
     };
     addEventListener('pointerdown', go, true);
     addEventListener('keydown', go, true);

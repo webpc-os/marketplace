@@ -11,13 +11,11 @@ ships in `core/`, so it works offline.
   takes one any time).
 - Saved games: `saves/<set>.state` (F2 saves, F4 loads).
 
-- Import looks for the ROMs again, as NeoRAGEx's does; Directories > Add roms copies zips you
-  pick into `roms/`; the frontend's background is `skin.jpg`, the SNK characters
-  collage such frontends wore; Misc > Pick background puts a picture of yours instead (copied as
-  `skin.png` in its folder), No background leaves it black.
-- Options, as NeoRAGEx's pages: Controls (keyboard setup for both players, hotkeys),
+- Import looks for the ROMs again, as NeoRAGEx's does; the frontend's background is `skin.jpg`, the SNK characters
+  collage such frontends wore.
+- Options, as NeoRAGEx's pages: Controls (keyboard setup for both players, the game controllers connected, hotkeys),
   Directories, Video (interpolation, scanlines, aspect), Audio (volume, sound), Machine
-  (system: arcade, console or UniBIOS) and Misc (language, the skin). Each is a real
+  (system: arcade, console or UniBIOS) and Misc (language). Each is a real
   setting, kept in the app's storage and given to RetroArch and the core when a game starts.
 - Words: `langs/en.json` (complete) and `langs/es.json`; a missing word falls back to
   English. The language is the person's choice (Misc), else the desktop's, else the

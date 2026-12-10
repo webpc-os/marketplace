@@ -4,12 +4,12 @@
    fonts (type/, RAGE and RAGE Tall; the desktop keeps fonts/ for its own), crisp at 11 and 19 px. */
 @font-face {
   font-family: 'RAGE';
-  src: url('type/rage.woff') format('woff');
+  src: url('type/rage.woff?v=ff2538c0') format('woff');
   font-display: block;
 }
 @font-face {
   font-family: 'RAGE Tall';
-  src: url('type/rage-tall.woff') format('woff');
+  src: url('type/rage-tall.woff?v=ff2538c0') format('woff');
   font-display: block;
 }
 :root {
@@ -139,9 +139,17 @@ svg.frames {
 .panel.right .title {
   left: 17px; /* x 245: the right frames start at x 225 */
 }
+/* An animation, not a transition: a transition from a style never painted yet (the app opening)
+   skips its delay, and the titles showed before their trace. */
 .drawing .title {
+  animation: title-in 0s var(--at, 0ms) forwards;
+}
+.shown .title {
   opacity: 1;
-  transition: opacity 0s var(--at, 0ms);
+  animation: none;
+}
+@keyframes title-in {
+  to { opacity: 1; }
 }
 .late {
   opacity: 0;
@@ -177,8 +185,16 @@ svg.frames {
   color: #f8fcf8; /* a game whose ROM is there; the rest stay grey, as NeoRAGEx lists them */
 }
 .list li[aria-selected='true'] {
-  outline: 1px dotted #f8fcf8;
-  outline-offset: -1px;
+  /* The chosen game as NeoRAGEx marks it: black letters on a yellow box as wide as the name,
+     from one line above its capitals to their last line (rows 3-10 of the line). */
+  width: fit-content;
+  color: #000;
+  text-shadow: none;
+  background: linear-gradient(transparent 3px, #f0f000 3px, #f0f000 11px, transparent 11px);
+}
+/* A game that can be chosen turns yellow under the pointer, as the menus' choices. */
+.list li.have:hover:not([aria-selected='true']) {
+  color: #f0f000;
 }
 .list li.note {
   white-space: normal;
@@ -264,6 +280,9 @@ svg.frames {
   position: absolute;
   left: 0;
   right: 1px;
+  width: fit-content; /* as wide as its words, centered: only they take the pointer, as NeoRAGEx's */
+  margin-left: auto;
+  margin-right: auto;
   margin-top: -8px; /* RAGE Tall's capitals start 3 px into its 19 px line; the panel, 5 px down */
   font: 19px/19px 'RAGE Tall', monospace;
   color: #f8fcf8;
@@ -273,6 +292,12 @@ svg.frames {
 }
 .page-title {
   top: 21px;
+}
+/* A choice that can't be used now (Joystick setup with no controller): grey, as NeoRAGEx's. */
+.choice.off,
+.choice.off:not(.rising):hover {
+  color: #909090;
+  cursor: inherit;
 }
 .choice:not(.rising):hover,
 .choice:not(.rising):focus-visible,
@@ -296,6 +321,9 @@ svg.frames {
   font: 11px/11px 'RAGE', monospace;
   color: #f8fcf8;
   white-space: nowrap;
+}
+.row-centered {
+  text-align: center; /* About's lines */
 }
 .row-label,
 .row-action {
@@ -393,16 +421,22 @@ svg.frames {
 
 .preview {
   position: absolute;
-  left: 10px;
-  top: 10px;
-  width: 190px;
-  height: 133px;
-  display: grid;
-  place-items: center;
+  /* As NeoRAGEx: the shot stretched over x 14-205, y 324-460, the inside of the frame and its
+     innermost line on the left and at the top. */
+  left: 9px;
+  top: 9px;
+  width: 192px;
+  height: 137px;
+  z-index: 3;
 }
 .preview img {
-  max-width: 190px;
-  max-height: 133px; /* a shot is shrunk to fit, keeping its shape; smoothly, so no line is lost */
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.preview img[hidden] {
+  display: none;
 }
 .events {
   position: absolute;

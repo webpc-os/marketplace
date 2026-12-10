@@ -18,25 +18,24 @@
     "machine": "Machine settings",
     "misc": "Misc options",
     "keyboard": "Keyboard setup",
+    "joystick": "Joystick setup",
     "hotkeys": "Hotkey definition",
     "back": "Back",
-    "backToMain": "Back to main"
+    "backToMain": "Back to main",
+    "reset": "Reset",
+    "about": "About NeoRAYx"
   },
   "rows": {
     "romsPath": "ROMS PATH",
     "snapsPath": "SHOTS PATH",
     "savesPath": "STATE PATH",
-    "openFolder": "OPEN ROMS FOLDER",
-    "addRoms": "ADD ROMS...",
     "smooth": "INTERPOLATION",
     "scanlines": "SCANLINES",
     "aspect": "ASPECT",
     "volume": "MAIN VOLUME",
     "sound": "SOUND",
     "system": "SYSTEM",
-    "language": "LANGUAGE",
-    "compatible": "COMPATIBLE ROMS",
-    "about": "ABOUT NEORAYX",
+    "language": "INTERFACE",
     "pressKey": "PRESS A KEY",
     "up": "UP",
     "down": "DOWN",
@@ -49,9 +48,10 @@
     "coin": "COIN",
     "start": "START",
     "player": "PL{n}",
-    "pickBackground": "PICK BACKGROUND...",
-    "noBackground": "NO BACKGROUND",
-    "fullscreen": "FULL SCREEN"
+    "fullscreen": "FULL SCREEN",
+    "region": "LANGUAGE",
+    "unibios": "USE UNIBIOS",
+    "playerLong": "PLAYER {n}"
   },
   "values": {
     "yes": "YES",
@@ -62,7 +62,9 @@
     "aspectFill": "FULL",
     "arcade": "ARCADE",
     "console": "CONSOLE",
-    "unibios": "UNIBIOS"
+    "european": "EUROPEAN",
+    "usa": "USA",
+    "japanese": "JAPANESE"
   },
   "hotkeys": {
     "back": "ESC: BACK TO THE MENU",
@@ -92,27 +94,14 @@
     "noSave": "There is no saved game of this one.",
     "saveFailed": "The game was not saved: {error}",
     "shotFailed": "The shot was not saved: {error}",
-    "adding": "Adding {name}...",
-    "addFailed": "{name} was not added: {error}",
     "fullscreenFailed": "Full screen is not available: {error}",
-    "folderFailed": "The folder did not open: {error}",
     "nextGame": "* It applies from the next game.",
-    "background": "Background: {name}",
-    "backgroundFailed": "The background did not change: {error}",
     "selectFirst": "Select a game first!",
-    "noBackground": "Background: none",
     "missing": "Missing its rom: {file}",
     "cpu": "Processor with {n} cores",
     "audio": "Web Audio sound device detected.",
-    "noAudio": "No sound device."
-  },
-  "dialogs": {
-    "addRoms": "Add roms",
-    "romsType": "Roms (zip)",
-    "compatibleTitle": "Compatible roms",
-    "compatible": "FinalBurn Neo sets (November 2025): each game a zip named by its set (mslug.zip, kof98.zip). The simplest is a \"non-merged\" set: each zip brings all it needs. In a \"split\" set, a clone needs its parent's zip in the same folder.\n\nNeo Geo: neogeo.zip from the same set, beside the games. Recent MAME sets usually work for Neo Geo; if one does not start, its zip is not the one FinalBurn Neo expects.",
-    "background": "Background",
-    "images": "Pictures"
+    "noAudio": "No sound device.",
+    "selected": "{game} selected."
   },
   "footer": {
     "left": "WebPC",
@@ -123,10 +112,8 @@
     "es": "ESPAÑOL"
   },
   "about": {
-    "title": "About NeoRAYx",
-    "version": "Version {version}",
-    "inspired": "Inspired by NeoRAGEx by Anders Nilsson and Janne Korpela",
-    "emulation": "Powered by FinalBurn Neo",
-    "ok": "OK"
+    "inspired": "Inspired by NeoRAGEx",
+    "authors": "by Anders Nilsson and Janne Korpela",
+    "emulation": "Powered by FinalBurn Neo"
   }
 }
