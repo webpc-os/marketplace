@@ -44,7 +44,8 @@ buttons) and RAGE Tall (19 px: the options), built from the drawings in `type/sr
 ## Third parties
 
 - `skin.jpg`: a collage of SNK's characters, as NeoRAGEx and the emulators of its day showed
-  behind their menus. Its artwork belongs to SNK; it goes if they ask.
+  behind their menus, tinted in NeoRAGEx 5.2's blue by `tools/tint-skin.py` (the app draws any
+  skin as it is). Its artwork belongs to SNK; it goes if they ask.
 
 - `nostalgist.js`: Nostalgist 0.22.0, MIT (`LICENSE-nostalgist.txt`).
 - `core/fbneo_libretro.{js,wasm}`: FinalBurn Neo's libretro core, RetroArch 1.22.2
