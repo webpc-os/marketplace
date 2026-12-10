@@ -83,7 +83,7 @@
     smooth: false,
     scanlines: false,
     aspect: '4:3',
-    fullscreen: false,
+    fullscreen: true, // as NeoRAGEx, which always took the whole screen
     volume: 8, // of 10, as NeoRAGEx's 80
     sound: true,
     system: 'MVS',

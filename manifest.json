@@ -14,7 +14,8 @@
     "minWidth": 320,
     "minHeight": 240,
     "single": true,
-    "skinned": true
+    "skinned": true,
+    "fixed": true
   },
   "folders": [
     "roms",
