@@ -85,14 +85,16 @@ button {
 .bg.picture {
   background: var(--picture) center / cover no-repeat;
 }
-/* The theme's tint: a translucent blue over whatever picture is behind, so any photo looks like
-   NeoRAGEx's dark blue one and the white words read on it. Each frame's veil (a translucent
-   black) darkens it further inside the panels. */
+/* The theme's tint: NeoRAGEx's blue multiplied over whatever picture is behind, so any photo
+   looks like its dark blue one: white becomes its lightest blue (113, 97, 242, measured), black
+   stays black, the rest in between; the white words read on it. Each frame's veil (a
+   translucent black) darkens it further inside the panels. */
 .tint {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: rgb(30 15 200 / 65%);
+  background: rgb(113 97 242);
+  mix-blend-mode: multiply;
 }
 .footer {
   position: absolute;
