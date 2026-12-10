@@ -1023,16 +1023,17 @@
       e.preventDefault();
       return fullscreen();
     }
-    // Esc goes back: from a game to the menu, from a page of the menu to the one it came from.
+    // Esc goes back: from a game to the menu, from a page of the menu to the one it came from,
+    // and from the main menu out of the app, as NeoRAGEx's Esc closed it there (seen in XP).
     // In full screen only when the desktop keeps Esc for the app (below); otherwise Esc is the
     // browser's way out of full screen and nothing else.
     const back = e.key === 'Escape' && (!isFullscreen() || escapeKept);
     if (!emu) {
-      const to = back && PAGES[page]?.().back;
-      if (to) {
-        e.preventDefault();
-        show(to);
-      }
+      if (!back) return;
+      e.preventDefault();
+      if (page === 'main') return sdk.close();
+      // A page's Back, or Controls' "Back to main" (a choice of its own, not a Back).
+      show(PAGES[page]?.().back ?? 'main');
       return;
     }
     const keys = { F2: saveState, F3: pause, F4: loadState, F12: () => capture() };
