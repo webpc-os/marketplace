@@ -621,6 +621,14 @@
   };
   sdk.on?.('window', fullscreenChanged);
   document.addEventListener('fullscreenchange', fullscreenChanged);
+  /** Whether a short Esc reaches the app in full screen (SDK 1.56: the desktop locks it with the
+   * browser's Keyboard Lock, Chrome and Edge only; holding Esc still leaves full screen), as
+   * NeoRAGEx's Esc always went back to its menu. */
+  let escapeKept = false;
+  const keepEscape = () => {
+    if (!sdk.window?.keepEscape || !navigator.keyboard?.lock) return;
+    sdk.window.keepEscape(true).then(() => (escapeKept = true), () => {});
+  };
 
   // ------------------------------------------------------------ the folder, the background
 
@@ -1015,12 +1023,23 @@
       e.preventDefault();
       return fullscreen();
     }
-    if (!emu) return;
+    // Esc goes back: from a game to the menu, from a page of the menu to the one it came from.
+    // In full screen only when the desktop keeps Esc for the app (below); otherwise Esc is the
+    // browser's way out of full screen and nothing else.
+    const back = e.key === 'Escape' && (!isFullscreen() || escapeKept);
+    if (!emu) {
+      const to = back && PAGES[page]?.().back;
+      if (to) {
+        e.preventDefault();
+        show(to);
+      }
+      return;
+    }
     const keys = { F2: saveState, F3: pause, F4: loadState, F12: () => capture() };
     if (e.key in keys) {
       e.preventDefault();
       keys[e.key]();
-    } else if (e.key === 'Escape' && !isFullscreen()) {
+    } else if (back) {
       e.preventDefault();
       stop();
     }
@@ -1069,6 +1088,7 @@
     await initLanguage();
     await loadSettings();
     tellOpenFullscreen();
+    keepEscape();
     fullscreenOnFirstTouch();
     // As NeoRAGEx opens its events (the processor, then the sound device), with what the
     // browser can tell: its processor's cores and whether it can play sound.
