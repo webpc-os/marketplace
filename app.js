@@ -724,12 +724,22 @@
         { label: t('rows.pickBackground'), action: pickBackground },
         { label: t('rows.noBackground'), action: noBackground },
         { label: t('rows.compatible'), action: () => sdk.dialog.alert(t('dialogs.compatibleTitle'), t('dialogs.compatible')) },
-        { label: t('rows.about'), action: () => sdk.dialog.alert(t('dialogs.aboutTitle'), t('dialogs.about')) },
+        { label: t('rows.about'), action: showAbout },
       ],
       back: 'main',
     }),
   };
 
+  /** The About box, as WebPC's own apps show it (Minesweeper's): a dialog of its own page, with the
+   * desktop's frame (this window is skinned, its dialogs would be too). */
+  const VERSION = '0.4.0';
+  const showAbout = () => {
+    try {
+      sdk.window.open({ page: 'about.html', title: t('about.title'), width: 340, height: 300, modal: true, skinned: false, props: { language, version: VERSION } });
+    } catch (e) {
+      event(e.message, true);
+    }
+  };
   const el = (tag, className, text) => Object.assign(document.createElement(tag), { className, textContent: text ?? '' });
   /** NeoRAGEx's click, heard only when a choice of a menu is picked (sfx/click.wav); not with
    * Sound off. */

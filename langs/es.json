@@ -111,13 +111,20 @@
     "romsType": "Roms (zip)",
     "compatibleTitle": "Roms compatibles",
     "compatible": "Sets de FinalBurn Neo (noviembre de 2025): cada juego un zip con su nombre de set (mslug.zip, kof98.zip). Lo más sencillo es un set \"non-merged\": cada zip trae todo lo suyo. En un set \"split\", un clon necesita el zip de su juego padre en la misma carpeta.\n\nNeo Geo: neogeo.zip del mismo set, junto a los juegos. Los sets recientes de MAME suelen servir para Neo Geo; si uno no arranca, es que su zip no es el que FinalBurn Neo espera.",
-    "aboutTitle": "Neo Arcade",
-    "about": "Juegos de Neo Geo y maquinitas con tus propias roms.\n\nEmulación: FinalBurn Neo (libretro), licencia no comercial; corre con Nostalgist (MIT). Las roms y el BIOS no se incluyen: son de sus dueños.\n\nTema RAGE: el frontend de NeoRAGEx, con letras pixel art propias.",
     "background": "Fondo",
     "images": "Imágenes"
   },
   "footer": {
     "left": "WebPC",
     "right": "FinalBurn Neo"
+  },
+  "about": {
+    "title": "Acerca de Neo Arcade",
+    "version": "Versión {version}",
+    "inspired": "Inspirado en el frontend de NeoRAGEx",
+    "emulation": "Emulación: FinalBurn Neo, licencia no comercial",
+    "nostalgist": "Corre con Nostalgist (MIT)",
+    "skin": "Arte del fondo: personajes de SNK",
+    "ok": "Aceptar"
   }
 }

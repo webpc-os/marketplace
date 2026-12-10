@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Neo Arcade</title>
+    <link rel="stylesheet" href="/sdk/webpc.css" />
+    <style>
+      /* The About box as WebPC's own apps draw it (Minesweeper's): the icon and the name in gold,
+         the copyright, the version and WebPC's address, then the credits; OK at the bottom. */
+      html, body { margin: 0; height: 100%; }
+      body { display: flex; flex-direction: column; user-select: none; }
+      .about-body { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 14px 24px 8px; text-align: center; }
+      .about-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+      .about-logo img { width: 48px; height: 48px; }
+      .about-name {
+        font: bold 34px/1.1 'Arial Narrow', 'Liberation Sans Narrow', sans-serif;
+        font-stretch: condensed;
+        background: linear-gradient(#fff4b0, #f0c040 45%, #b8860b 55%, #e8b830);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        -webkit-text-stroke: 0.5px #7a5a00;
+      }
+      .about-link { font-weight: bold; margin-bottom: 1lh; }
+      .about-credit { color: var(--coyota-text-muted, #6d6d6d); }
+      .about-buttons { display: flex; justify-content: center; padding: 0 0 12px; }
+      .about-buttons button { min-width: 75px; }
+    </style>
+  </head>
+  <body>
+    <div class="about-body">
+      <div class="about-logo"><img src="icon.svg" alt="" /><span class="about-name">Neo Arcade</span></div>
+      <span>Copyright © 2026, WebPC</span>
+      <span id="version"></span>
+      <a class="about-link" href="https://webpc.app/" target="_blank" rel="noreferrer">webpc.app</a>
+      <span class="about-credit" id="inspired"></span>
+      <span class="about-credit" id="emulation"></span>
+      <span class="about-credit" id="nostalgist"></span>
+      <span class="about-credit" id="skin"></span>
+    </div>
+    <div class="about-buttons"><button id="ok" autofocus></button></div>
+    <script src="/sdk/webpc.js"></script>
+    <script>
+      // Its words from the app's langs/ (the language the app chose, given as a prop).
+      (async () => {
+        const { props } = await webpc.ready;
+        const code = props?.language ?? 'en';
+        const load = async (c) => (await fetch(`langs/${c}.json`)).json();
+        const en = await load('en');
+        const chosen = code === 'en' ? en : await load(code).catch(() => ({}));
+        const t = (k) => chosen.about?.[k] ?? en.about[k];
+        document.documentElement.lang = code;
+        document.getElementById('version').textContent = t('version').replace('{version}', props?.version ?? '');
+        for (const id of ['inspired', 'emulation', 'nostalgist', 'skin']) document.getElementById(id).textContent = t(id);
+        const ok = document.getElementById('ok');
+        ok.textContent = t('ok');
+        ok.addEventListener('click', () => webpc.close());
+        addEventListener('keydown', (e) => (e.key === 'Escape' || e.key === 'Enter') && webpc.close());
+      })();
+    </script>
+  </body>
+</html>
