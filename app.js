@@ -83,6 +83,7 @@
     smooth: false,
     scanlines: false,
     aspect: '4:3',
+    fullscreen: false,
     volume: 8, // of 10, as NeoRAGEx's 80
     sound: true,
     system: 'MVS',
@@ -671,6 +672,16 @@
         { label: t('rows.smooth'), ...yesNo('smooth'), later: true },
         { label: t('rows.scanlines'), ...yesNo('scanlines') },
         {
+          label: t('rows.fullscreen'),
+          value: () => t(settings.fullscreen ? 'values.yes' : 'values.no'),
+          values: () => [t('values.yes'), t('values.no')],
+          change: () => {
+            settings.fullscreen = !settings.fullscreen;
+            changed();
+            if (settings.fullscreen !== !!document.fullscreenElement) fullscreen();
+          },
+        },
+        {
           label: t('rows.aspect'),
           value: () => t(settings.aspect === 'fill' ? 'values.aspectFill' : 'values.aspect43'),
           values: () => [t('values.aspect43'), t('values.aspectFill')],
@@ -949,9 +960,21 @@
   fit();
   frames();
   intro();
+  /** Full screen from the start (Video > Full screen): the browser allows it only on something
+   * the person does, so the first click or key after opening asks for it. */
+  const fullscreenOnFirstTouch = () => {
+    const go = () => {
+      removeEventListener('pointerdown', go, true);
+      removeEventListener('keydown', go, true);
+      if (settings.fullscreen && !document.fullscreenElement) fullscreen();
+    };
+    addEventListener('pointerdown', go, true);
+    addEventListener('keydown', go, true);
+  };
   sdk.ready.then(async () => {
     await initLanguage();
     await loadSettings();
+    fullscreenOnFirstTouch();
     // As NeoRAGEx opens its events (the processor, then the sound device), with what the
     // browser can tell: its processor's cores and whether it can play sound.
     if (navigator.hardwareConcurrency) event(t('events.cpu', { n: navigator.hardwareConcurrency }));

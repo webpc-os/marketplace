@@ -50,7 +50,8 @@
     "start": "START",
     "player": "PL{n}",
     "pickBackground": "PICK BACKGROUND...",
-    "noBackground": "NO BACKGROUND"
+    "noBackground": "NO BACKGROUND",
+    "fullscreen": "FULL SCREEN"
   },
   "values": {
     "yes": "YES",
