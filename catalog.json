@@ -147,6 +147,19 @@
       "sha256": "e0d52fea02a8feda701577861a7f248796ca43f9eca67c402a395a231f637508"
     },
     {
+      "id": "app.webpc.neorayx",
+      "name": "NeoRAYx",
+      "version": "0.4.0",
+      "description": "Play Neo Geo and classic arcade games from your own ROMs with keyboard or controller, fully offline. Put your ROMs in its folder and they appear ready to play.",
+      "author": "WebPC",
+      "category": "games",
+      "sdk": "1.55",
+      "icon": "apps/app.webpc.neorayx/icon.png",
+      "package": "apps/app.webpc.neorayx/app.webpc.neorayx-0.4.0.app",
+      "bytes": 10644425,
+      "sha256": "0f2ba01d7bee1d742800708ba7d3276d8ecc939cdb8064b21da9eb76ec88fcda"
+    },
+    {
       "id": "org.nodejs.node22",
       "name": "Node.js 22",
       "version": "22.23.5.2",
