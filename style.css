@@ -77,7 +77,7 @@ button {
 }
 .bg {
   position: absolute;
-  inset: 0 0 16px 0;
+  inset: 0; /* the whole stage, under the footer's words too, as NeoRAGEx's picture */
   background: #000;
   background-size: cover;
   background-position: center;
@@ -89,13 +89,12 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  height: 16px;
+  top: 470px; /* its capitals at y 472-478, as NeoRAGEx writes its footer (RAGE's start 2 px down) */
+  height: 11px;
   padding: 0 10px;
   display: flex;
   justify-content: space-between;
-  background: #000;
-  line-height: 16px;
+  font: 11px/11px 'RAGE', monospace;
 }
 
 /* The frames, traced from each panel's bottom-left corner (app.js draws them). */
