@@ -99,7 +99,11 @@
     "background": "Fondo: {name}",
     "backgroundFailed": "No se cambió el fondo: {error}",
     "selectFirst": "¡Elige un juego primero!",
-    "noBackground": "Fondo: ninguno"
+    "noBackground": "Fondo: ninguno",
+    "missing": "Falta su rom: {file}",
+    "cpu": "Procesador de {n} núcleos",
+    "audio": "Dispositivo de sonido Web Audio detectado.",
+    "noAudio": "Sin dispositivo de sonido."
   },
   "dialogs": {
     "addRoms": "Agregar roms",

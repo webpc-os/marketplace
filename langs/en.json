@@ -99,7 +99,11 @@
     "background": "Background: {name}",
     "backgroundFailed": "The background did not change: {error}",
     "selectFirst": "Select a game first!",
-    "noBackground": "Background: none"
+    "noBackground": "Background: none",
+    "missing": "Missing its rom: {file}",
+    "cpu": "Processor with {n} cores",
+    "audio": "Web Audio sound device detected.",
+    "noAudio": "No sound device."
   },
   "dialogs": {
     "addRoms": "Add roms",

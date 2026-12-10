@@ -11,7 +11,7 @@
     <!-- The RAGE theme: NeoRAGEx's frontend at 640 x 480 (its five framed panels, blue
          buttons and scroll bar, its pixel letters), scaled to the window. The frames are
          traced when the app opens, as NeoRAGEx draws them. -->
-    <div class="stage" id="stage">
+    <div class="view" id="view"><div class="stage" id="stage">
       <div class="bg" id="bg"></div>
       <div class="veil" style="left: 15px; top: 15px; width: 191px; height: 286px"></div>
       <div class="veil" style="left: 235px; top: 15px; width: 391px; height: 261px"></div>
@@ -49,7 +49,7 @@
 
       <footer class="footer"><span id="footLeft"></span><span>ver.0.4.0</span><span id="footRight"></span></footer>
       <svg class="frames" id="frames" viewBox="0 0 640 480" aria-hidden="true"></svg>
-    </div>
+    </div></div>
     <!-- The game, over the whole window while it plays. -->
     <div class="game" id="game" hidden><canvas id="canvas" tabindex="0"></canvas></div>
 

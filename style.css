@@ -48,14 +48,28 @@ button {
 
 /* ------------------------------------------------------------ the stage */
 
-.stage {
+/* The view holds the stage. Sharp scaling (as emulators' "sharp bilinear"): the stage is drawn
+   at a whole number of screen pixels per pixel (--draw), where every pixel comes out even, and
+   the view, a layer of its own, shrinks that to fit (--fit) smoothly: the window filled top to
+   bottom, every pixel the same size, edges barely soft. */
+.view {
   position: absolute;
   left: 50%;
   top: 50%;
+  width: calc(640px * var(--draw, 1));
+  height: calc(480px * var(--draw, 1));
+  transform: translate(-50%, -50%) scale(var(--fit, 1));
+  will-change: transform;
+}
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
   width: 640px;
   height: 480px;
   overflow: hidden;
-  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  transform-origin: 0 0;
+  transform: scale(var(--draw, 1));
   color: var(--white);
   font: 11px/11px 'RAGE', monospace;
   /* NeoRAGEx's yellow arrow, as remembered */
@@ -157,11 +171,11 @@ svg.frames {
   white-space: nowrap;
   overflow: hidden;
 }
-.list li[aria-selected='true'] {
-  color: #fff;
+.list li.have {
+  color: #f8fcf8; /* a game whose ROM is there; the rest stay grey, as NeoRAGEx lists them */
 }
-.list:focus-visible li[aria-selected='true'] {
-  outline: 1px dotted #fff;
+.list li[aria-selected='true'] {
+  outline: 1px dotted #f8fcf8;
   outline-offset: -1px;
 }
 .list li.note {

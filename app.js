@@ -177,10 +177,28 @@
 
   // ------------------------------------------------------------ the stage
 
-  /** The 640 x 480 frontend fitted to the window. */
+  /** The 640 x 480 frontend fitted to the window (top to bottom, or side to side), sharp: drawn
+   * at the next whole number of screen pixels per pixel, then shrunk to fit (see .view). The view
+   * is first drawn at that size and only then shrunk, so the browser keeps the sharp drawing and
+   * shrinks it as a picture instead of drawing the letters again at the uneven scale. */
+  const SHARP = !new URLSearchParams(location.search).has('plain');
   const fit = () => {
-    const scale = Math.min(innerWidth / 640, innerHeight / 480);
-    $('stage').style.setProperty('--scale', String(scale > 0 ? scale : 1));
+    const scale = Math.max(0.1, Math.min(innerWidth / 640, innerHeight / 480));
+    const view = $('view');
+    if (!SHARP) {
+      view.style.setProperty('--draw', String(scale));
+      view.style.setProperty('--fit', '1');
+      return;
+    }
+    const ratio = devicePixelRatio || 1;
+    const draw = Math.max(1, Math.ceil(scale * ratio - 0.001)) / ratio;
+    view.style.willChange = 'auto';
+    view.style.setProperty('--draw', String(draw));
+    view.style.setProperty('--fit', '1');
+    requestAnimationFrame(() => {
+      view.style.willChange = 'transform';
+      requestAnimationFrame(() => view.style.setProperty('--fit', String(scale / draw)));
+    });
   };
   addEventListener('resize', fit);
 
@@ -276,20 +294,28 @@
     for (const it of await listed('snaps')) if (/\.png$/i.test(it.name)) snaps.set(it.name.slice(0, -4).toLowerCase(), `snaps/${it.name}`);
     hasBios = items.some((it) => it.kind === 'file' && it.name.toLowerCase() === BIOS);
     const was = games[pick]?.set;
-    games = items
-      .filter((it) => it.kind === 'file' && /\.zip$/i.test(it.name) && it.name.toLowerCase() !== BIOS)
-      .map((it) => {
-        const set = setOf(it.name);
-        const [title, year, maker] = GAMES[set] ?? [it.name.replace(/\.zip$/i, ''), null, null];
-        return { set, file: it.name, path: `${ROMS}/${it.name}`, title, year, maker, known: set in GAMES, snap: snaps.get(set) ?? null };
+    // As NeoRAGEx's list: every game it knows, the ones without their ROM in grey; a zip it
+    // does not know is listed too, by its file name.
+    const found = new Map(
+      items
+        .filter((it) => it.kind === 'file' && /\.zip$/i.test(it.name) && it.name.toLowerCase() !== BIOS)
+        .map((it) => [setOf(it.name), it.name]),
+    );
+    const sets = new Set([...Object.keys(GAMES), ...found.keys()]);
+    games = [...sets]
+      .map((set) => {
+        const file = found.get(set) ?? null;
+        const [title, year, maker] = GAMES[set] ?? [file.replace(/\.zip$/i, ''), null, null];
+        return { set, file, path: file ? `${ROMS}/${file}` : null, have: !!file, title, year, maker, known: set in GAMES, snap: snaps.get(set) ?? null };
       })
       .sort((a, b) => a.title.localeCompare(b.title));
-    pick = games.length ? Math.max(0, games.findIndex((g) => g.set === was)) : -1;
+    pick = games.length ? Math.max(0, games.findIndex((g) => g.set === (was ?? games.find((x) => x.have)?.set))) : -1;
     top = 0;
     render();
     busy(false);
-    event(t('events.found', { n: games.length }));
-    if (!games.length) event(t('events.noRoms', { path: shortWhere() }));
+    const have = games.filter((g) => g.have).length;
+    event(t('events.found', { n: have }));
+    if (!have) event(t('events.noRoms', { path: shortWhere() }));
     event(hasBios ? t('events.biosFound') : t('events.biosMissing'), !hasBios);
     if (pick >= 0) choose(pick, true);
     else preview();
@@ -298,23 +324,20 @@
   function render() {
     const list = $('games');
     list.replaceChildren();
-    if (!games.length) {
-      list.append(Object.assign(document.createElement('li'), { className: 'note', textContent: t('events.noRoms', { path: shortWhere() }) }));
-    } else {
-      games.forEach((g, i) => {
-        const li = document.createElement('li');
-        li.role = 'option';
-        li.textContent = g.title;
-        li.setAttribute('aria-selected', String(i === pick));
-        li.addEventListener('click', () => choose(i));
-        li.addEventListener('dblclick', () => play(i));
-        list.append(li);
-      });
-    }
+    games.forEach((g, i) => {
+      const li = document.createElement('li');
+      li.role = 'option';
+      li.textContent = g.title;
+      li.classList.toggle('have', g.have);
+      li.setAttribute('aria-selected', String(i === pick));
+      li.addEventListener('click', () => choose(i));
+      li.addEventListener('dblclick', () => play(i));
+      list.append(li);
+    });
     scrollTo(top);
     listTitle();
   }
-  const listTitle = () => ($('listTitle').textContent = t('panels.games', { found: games.length, known: Object.keys(GAMES).length }));
+  const listTitle = () => ($('listTitle').textContent = t('panels.games', { found: games.filter((g) => g.have).length, known: Object.keys(GAMES).length }));
 
   function choose(i, quiet = false) {
     if (i < 0 || i >= games.length) return;
@@ -330,7 +353,8 @@
   function about(g) {
     const needsBios = g.known && !window.NEO_NOT_NEOGEO.has(g.set) && !hasBios;
     event([g.title, g.year, g.maker].filter(Boolean).join(', '));
-    if (needsBios) event(t('events.needsBios'), true);
+    if (!g.have) event(t('events.missing', { file: `${g.set}.zip` }), true);
+    else if (needsBios) event(t('events.needsBios'), true);
     else if (!g.known) event(t('events.unverified'));
   }
 
@@ -408,6 +432,7 @@
   async function play(i = pick) {
     const g = games[i];
     if (!g) return event(t('events.selectFirst'));
+    if (!g.have) return event(t('events.missing', { file: `${g.set}.zip` }), true);
     if (playing === g) return;
     await stop();
     choose(i, true);
@@ -899,7 +924,7 @@
     params: { game: 'the game\'s name, for example "Metal Slug" or "kof98"' },
     run: async ({ game }) => {
       const q = String(game ?? '').toLowerCase();
-      const i = games.findIndex((g) => g.set === q || g.title.toLowerCase().includes(q));
+      const i = games.findIndex((g) => g.have && (g.set === q || g.title.toLowerCase().includes(q)));
       if (i < 0) return `"${game}" is not in the library`;
       play(i);
       return `playing ${games[i].title}`;
@@ -909,7 +934,7 @@
   sdk.actions.register('list', {
     description: 'Which games the library has.',
     params: {},
-    run: () => (games.length ? games.map((g) => g.title).join(', ') : 'the library is empty'),
+    run: () => (games.some((g) => g.have) ? games.filter((g) => g.have).map((g) => g.title).join(', ') : 'the library is empty'),
   });
 
   // ------------------------------------------------------------ start
@@ -920,6 +945,10 @@
   sdk.ready.then(async () => {
     await initLanguage();
     await loadSettings();
+    // As NeoRAGEx opens its events (the processor, then the sound device), with what the
+    // browser can tell: its processor's cores and whether it can play sound.
+    if (navigator.hardwareConcurrency) event(t('events.cpu', { n: navigator.hardwareConcurrency }));
+    event(window.AudioContext || window.webkitAudioContext ? t('events.audio') : t('events.noAudio'), !(window.AudioContext || window.webkitAudioContext));
     event(t('events.ready'));
     where = await sdk.appFiles.folder().catch(() => '');
     await loadBackground();
