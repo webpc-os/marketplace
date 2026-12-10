@@ -115,7 +115,9 @@ svg.frames {
 .veil {
   position: absolute;
   pointer-events: none; /* the picture under it moves the window */
-  background: rgb(0 0 0 / 50%);
+  /* NeoRAGEx's veil, measured pixel against pixel: 38% of the picture kept, a very dark navy
+     added (out = 0.38 x in + (1, 8, 37)). */
+  background: rgb(2 13 60 / 62%);
   opacity: 0;
 }
 .panel {
