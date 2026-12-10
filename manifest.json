@@ -6,7 +6,7 @@
   "author": "WebPC",
   "category": "games",
   "icon": "icon.svg",
-  "sdk": "1.0",
+  "sdk": "1.55",
   "entry": "index.html",
   "window": {
     "width": 640,
@@ -15,7 +15,8 @@
     "minHeight": 240,
     "single": true,
     "skinned": true,
-    "fixed": true
+    "fixed": true,
+    "fullscreen": true
   },
   "folders": [
     "roms",

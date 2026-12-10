@@ -678,6 +678,7 @@
           change: () => {
             settings.fullscreen = !settings.fullscreen;
             changed();
+            tellOpenFullscreen();
             if (settings.fullscreen !== !!document.fullscreenElement) fullscreen();
           },
         },
@@ -960,9 +961,12 @@
   fit();
   frames();
   intro();
-  /** Full screen from the start (Video > Full screen): the browser allows it only on something
-   * the person does, so the first click or key after opening asks for it. */
+  /** Full screen from the start (Video > Full screen): the desktop takes it in the click that
+   * opens the app (SDK 1.55, the manifest's window.fullscreen and what this says). A desktop older
+   * than that gets it on the first click or key here (the browser allows it only then). */
+  const tellOpenFullscreen = () => sdk.window?.setOpenFullscreen?.(settings.fullscreen).catch(() => {});
   const fullscreenOnFirstTouch = () => {
+    if (sdk.window?.setOpenFullscreen) return;
     const go = () => {
       removeEventListener('pointerdown', go, true);
       removeEventListener('keydown', go, true);
@@ -974,6 +978,7 @@
   sdk.ready.then(async () => {
     await initLanguage();
     await loadSettings();
+    tellOpenFullscreen();
     fullscreenOnFirstTouch();
     // As NeoRAGEx opens its events (the processor, then the sound device), with what the
     // browser can tell: its processor's cores and whether it can play sound.
