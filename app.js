@@ -735,7 +735,7 @@
   const VERSION = '0.4.0';
   const showAbout = () => {
     try {
-      sdk.window.open({ page: 'about.html', title: t('about.title'), width: 340, height: 300, modal: true, skinned: false, props: { language, version: VERSION } });
+      sdk.window.open({ page: 'about.html', title: t('about.title'), width: 420, height: 250, modal: true, skinned: false, props: { language, version: VERSION } });
     } catch (e) {
       event(e.message, true);
     }

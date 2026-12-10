@@ -121,10 +121,8 @@
   "about": {
     "title": "Acerca de NeoRAYx",
     "version": "Versión {version}",
-    "inspired": "Frontend inspirado en NeoRAGEx",
-    "emulation": "Emulación: FinalBurn Neo, del Team FBNeo (licencia no comercial)",
-    "nostalgist": "Su núcleo libretro corre con Nostalgist (MIT)",
-    "skin": "Arte del fondo: personajes de SNK",
+    "inspired": "Inspirado en NeoRAGEx de Anders Nilsson y Janne Korpela",
+    "emulation": "Con tecnología de FinalBurn Neo",
     "ok": "Aceptar"
   }
 }

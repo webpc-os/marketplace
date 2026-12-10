@@ -5,7 +5,7 @@
   "description": "Play Neo Geo and classic arcade games from your own ROMs with keyboard or controller, fully offline. Put your ROMs in its folder and they appear ready to play.",
   "author": "WebPC",
   "category": "games",
-  "icon": "icon.svg",
+  "icon": "icon.png",
   "sdk": "1.55",
   "entry": "index.html",
   "window": {

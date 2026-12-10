@@ -30,14 +30,12 @@
   </head>
   <body>
     <div class="about-body">
-      <div class="about-logo"><img src="icon.svg" alt="" /><span class="about-name">NeoRAYx</span></div>
+      <div class="about-logo"><img src="icon.png" alt="" /><span class="about-name">NeoRAYx</span></div>
       <span>Copyright © 2026, WebPC</span>
       <span id="version"></span>
       <a class="about-link" href="https://webpc.app/" target="_blank" rel="noreferrer">webpc.app</a>
       <span class="about-credit" id="inspired"></span>
       <span class="about-credit" id="emulation"></span>
-      <span class="about-credit" id="nostalgist"></span>
-      <span class="about-credit" id="skin"></span>
     </div>
     <div class="about-buttons"><button id="ok" autofocus></button></div>
     <script src="/sdk/webpc.js"></script>
@@ -52,7 +50,7 @@
         const t = (k) => chosen.about?.[k] ?? en.about[k];
         document.documentElement.lang = code;
         document.getElementById('version').textContent = t('version').replace('{version}', props?.version ?? '');
-        for (const id of ['inspired', 'emulation', 'nostalgist', 'skin']) document.getElementById(id).textContent = t(id);
+        for (const id of ['inspired', 'emulation']) document.getElementById(id).textContent = t(id);
         const ok = document.getElementById('ok');
         ok.textContent = t('ok');
         ok.addEventListener('click', () => webpc.close());
