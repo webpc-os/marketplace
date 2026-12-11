@@ -399,12 +399,20 @@
   // ------------------------------------------------------------ the scroll bar
 
   const most = () => Math.max(0, games.length - ROWS);
+  /** Settled on a line, only its ROWS lines are painted: scaled (the desktop's zoom, the screen's
+   * pixels), the list's scroll can round a pixel short and show the top of the next title under
+   * the last one. While a trackpad moves it pixel by pixel, all are. */
+  function clipRows() {
+    const settled = wheelPx === null;
+    for (const [k, li] of [...$('games').children].entries()) li.classList.toggle('beyond', settled && (k < top || k >= top + ROWS));
+  }
   function scrollTo(line) {
     wheelPx = null;
     top = Math.max(0, Math.min(most(), line));
     $('games').scrollTop = top * ROW;
     const room = $('track').clientHeight - THUMB;
     $('thumb').style.top = `${most() ? Math.round((top / most()) * room) : 0}px`;
+    clipRows();
   }
   $('games').addEventListener('pointerleave', () => {
     pointed = -1;
@@ -421,6 +429,7 @@
     top = Math.round(wheelPx / ROW);
     const room = $('track').clientHeight - THUMB;
     $('thumb').style.top = `${max ? Math.round((wheelPx / max) * room) : 0}px`;
+    clipRows();
   };
   const settle = () => {
     const from = wheelPx;
@@ -431,7 +440,10 @@
       const k = Math.min(1, (now - start) / 90);
       setScrollPx(from + (to - from) * (1 - (1 - k) * (1 - k)));
       if (k < 1) requestAnimationFrame(step);
-      else wheelPx = null;
+      else {
+        wheelPx = null;
+        clipRows();
+      }
     };
     requestAnimationFrame(step);
   };

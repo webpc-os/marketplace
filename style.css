@@ -486,3 +486,9 @@ svg.frames {
   pointer-events: none;
   background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 35%) 2px 3px);
 }
+
+/* The list settled on a line: the lines out of its view are not painted (app.js clipRows), so a
+   scroll rounded a pixel short never shows the top of the next title. */
+#games > li.beyond {
+  visibility: hidden;
+}
